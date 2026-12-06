@@ -2,7 +2,7 @@
 
 This skill reads a diff or a set of files and reports the comments and lint or type suppressions that should be removed. It gives each one a kind, a verdict of delete or reshape, and a reason. It changes no file.
 
-The pass is strict. It reports nearly every comment, and only a short keep list survives. The agent can start this skill on its own, and other skills call it. `gs-no-comments` uses its report to delete the comments and fix the code that needed them.
+The pass is strict. It reports nearly every comment, and only a short keep list survives. The skill runs only when you ask for it, and other skills read it directly. `gs-no-comments` uses its report to delete the comments and fix the code that needed them.
 
 ## Use cases
 
@@ -61,4 +61,4 @@ This skill is the finding half of `gs-no-comments` in this repo, taken out so it
 - The scope uses the repository's default branch. The original defaulted to `main`.
 - The report is a table of every bad comment and a table of every kept comment with its exception and proof. The agent reported touched files, a deletion count, flags, and skips.
 - A section splits large scopes into batches. Subagents read batches in parallel when the harness has them, on the models the user names, otherwise the strongest the harness reaches, otherwise the session's model. Without them, the batches run one after another in the session.
-- The skill is named `gs-find-bad-comments`. Its description says what it does and when to use it, and the agent may start it.
+- The skill is named `gs-find-bad-comments`. Its description says what it does, when to use it, and to run only when the user asks for it. The front matter has `disable-model-invocation: true`, and other skills read its installed `SKILL.md` instead of starting it.

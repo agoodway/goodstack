@@ -1,6 +1,7 @@
 ---
 name: gs-blast-radius
-description: "Find what a change could break outside the diff before it ships, name the one fact that makes it safe, and prove that fact by running real code instead of writing it up. Use when the user asks for the blast radius of a change, asks 'what could this break', wants a review of a small diff they don't trust, or names gs-blast-radius."
+description: "Find what a change could break outside the diff before it ships, name the one fact that makes it safe, and prove that fact by running real code instead of writing it up. Use when the user asks for the blast radius of a change, asks 'what could this break', wants a review of a small diff they don't trust, or names gs-blast-radius. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 # Blast radius

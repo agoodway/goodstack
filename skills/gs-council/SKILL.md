@@ -1,6 +1,7 @@
 ---
 name: gs-council
 description: "Bring in three delegates on strong models from different providers to review the work or give feedback in parallel, score each review round, and fix the recommendations it agrees with until they are satisfied. Use when the user says 'council', asks to get a second opinion from other models, or names gs-council. Only when the user asks for a council."
+disable-model-invocation: true
 ---
 
 # Council

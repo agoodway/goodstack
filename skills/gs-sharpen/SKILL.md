@@ -1,6 +1,7 @@
 ---
 name: gs-sharpen
-description: "Rewrite a task prompt so it goes deeper without growing in scope. Use when the user asks to sharpen a task or prompt, or names gs-sharpen."
+description: "Rewrite a task prompt so it goes deeper without growing in scope. Use when the user asks to sharpen a task or prompt, or names gs-sharpen. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:

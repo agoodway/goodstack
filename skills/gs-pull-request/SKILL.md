@@ -1,6 +1,7 @@
 ---
 name: gs-pull-request
-description: "Open a draft GitHub pull request whose description a reviewer can follow without reading the diff first. Use when the user asks to open a pull request, says the pull request is already approved, asks to commit and open a pull request, runs /gs-pull-request, /gs-pull-request --approved, or /gs-pull-request --commit, or names gs-pull-request."
+description: "Open a draft GitHub pull request whose description a reviewer can follow without reading the diff first. Use when the user asks to open a pull request, says the pull request is already approved, asks to commit and open a pull request, runs /gs-pull-request, /gs-pull-request --approved, or /gs-pull-request --commit, or names gs-pull-request. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 # Pull request
@@ -13,7 +14,7 @@ Do not commit unless the request includes `--commit`. When the working tree is d
 
 Read `--commit` from the request's prose. When the request includes `--commit`, or plainly asks to commit the changes before opening the pull request, commit the working tree before anything else:
 
-- Use the `gs-git-commit` skill when it is installed. Skip its last step, which asks whether to push, because this skill pushes the branch.
+- When the `gs-git-commit` skill is installed, follow it. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. Skip its last step, which asks whether to push, because this skill pushes the branch.
 - Without it, stage the files that belong to the change by name, and leave out secrets such as `.env` and `credentials.*`, build output, editor and OS files, and anything `.gitignore` covers. Make one commit for each unrelated change, with a conventional message, `type: what changed`, and no AI attribution footer. Ask the user before staging a file you are unsure of.
 
 When the commit leaves the tree dirty, such as a file you chose not to stage, name those files and go on. When the tree was already clean, there is nothing to commit, so go on. `--commit` never skips the print-and-wait step. Only `--approved` does.
@@ -79,7 +80,7 @@ Two or three sentences. Say what the user, operator, or system will do different
 
 Add the smallest picture that makes the point. One picture is enough. Add a second only when the first hides the point.
 
-Choose and draw the picture with the `gs-show-me` skill when it is installed. A description holds Markdown only, so do not write an HTML file. Without that skill, pick one of these: pseudocode for a rule or algorithm, a call tree for the path a request takes, a component tree for UI structure, a shallow file tree when the layout is the change, a Mermaid sequence or flowchart when data moves between parts, or a diff sketch when the point is what was added or removed.
+Choose and draw the picture with the `gs-show-me` skill when it is installed. Read its `SKILL.md` the same way you found `gs-git-commit`'s. A description holds Markdown only, so do not write an HTML file. Without that skill, pick one of these: pseudocode for a rule or algorithm, a call tree for the path a request takes, a component tree for UI structure, a shallow file tree when the layout is the change, a Mermaid sequence or flowchart when data moves between parts, or a diff sketch when the point is what was added or removed.
 
 Keep only the calls, files, and states a reader needs. Put the picture next to the sentence it explains.
 

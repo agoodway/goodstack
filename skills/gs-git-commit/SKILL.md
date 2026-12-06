@@ -1,6 +1,7 @@
 ---
 name: gs-git-commit
-description: Commit the current changes with conventional messages and no AI attribution. Skip secrets and generated files. Use when the user says "/gs-git-commit" or asks to commit. This skill does not open pull requests.
+description: Commit the current changes with conventional messages and no AI attribution. Skip secrets and generated files. Use when the user says "/gs-git-commit" or asks to commit. This skill does not open pull requests. Only when the user asks for it.
+disable-model-invocation: true
 ---
 
 # Git

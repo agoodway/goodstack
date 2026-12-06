@@ -1,6 +1,7 @@
 ---
 name: gs-find-bad-comments
-description: "Find the comments and lint or type suppressions that should be removed and report them, without changing any file. It is strict: nearly every comment is reported, and only a short keep list survives. Use when the user asks to find bad comments, audit the comments in a diff or a set of files, asks which comments should go, wants a report before deleting comments, or names gs-find-bad-comments. To delete the comments and fix the code that needed them, the user runs gs-no-comments."
+description: "Find the comments and lint or type suppressions that should be removed and report them, without changing any file. It is strict: nearly every comment is reported, and only a short keep list survives. Use when the user asks to find bad comments, audit the comments in a diff or a set of files, asks which comments should go, wants a report before deleting comments, or names gs-find-bad-comments. To delete the comments and fix the code that needed them, the user runs gs-no-comments. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 Find every comment that should be removed, and report it. Change no file.

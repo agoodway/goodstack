@@ -67,7 +67,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 
 ### Who starts a skill
 
-Fourteen skills run only when you type the command: `gs-arena`, `gs-why`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, and `gs-qa-scenarios`. The agent can also start the other skills when a request matches their description. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these fourteen say in their descriptions to run only when you ask for them.
+Thirty skills run only when you type the command: `gs-arena`, `gs-council`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, and `gs-qa-scenarios`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty say in their descriptions to run only when you ask for them.
 
 ## Install
 
@@ -123,7 +123,7 @@ The other twenty-five come from skills that other people published. The original
 | `gs-sharpen` | `sharpen` in pstack | Lauren Tan | The name |
 | `gs-unslop` | `unslop` in pstack | Lauren Tan | The name, and the agent may start it |
 | `gs-deslop` | `deslop` in cursor-team-kit | Cursor | The name, and a pointer to `gs-no-comments` |
-| `gs-show-me` | `show-me` in HumanLayer's skills | HumanLayer | It opens the HTML file on any operating system, and the agent may start it |
+| `gs-show-me` | `show-me` in HumanLayer's skills | HumanLayer | It opens the HTML file on any operating system |
 | `gs-pr-comment` | `leaving-pr-comments` in tstack | Theo Browne | Added writing rules and small pictures |
 | `gs-council` | `council` in tstack | Theo Browne | It runs on any harness with subagents, and works with fewer than three providers |
 | `gs-prototype` | `prototype` in Matt Pocock's skills | Matt Pocock | The name |

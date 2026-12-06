@@ -17,7 +17,7 @@ Run the tests before you change anything. Use the project's own test command, an
 
 When the user hands you a report that `gs-find-bad-tests` already made, work from it. Check first that each test it names still exists as the report describes it.
 
-Otherwise use `gs-find-bad-tests` on the same scope when it is installed, and work from its report. Without it, apply this short rule.
+Otherwise use `gs-find-bad-tests` on the same scope when it is installed, and work from its report. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. Without it, apply this short rule.
 
 Keep a test only if it depends on the intended behavior: it should change only when that behavior changes, and fail only when it regresses. A bad test falls into one of four categories:
 

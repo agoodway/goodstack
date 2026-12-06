@@ -66,7 +66,7 @@ A QA engineer tests behavior, not files. For each area of the diff, find where t
 
 Follow the code to the entry point. A route file, a controller, a template, or a job schedule usually names it. Take button labels, messages, and error text from the code as written, so the steps match the screen.
 
-A change also reaches flows outside the diff. For every changed function, query, component, and setting, find the screens and flows that call it, whether or not the change has a visible effect of its own. Use the `gs-blast-radius` skill's method when it is installed. Without it, search for every caller of each changed symbol, and follow data the search misses: a database column, an API response, a config key, or a feature flag. Each flow you find becomes a regression scenario in step 3.
+A change also reaches flows outside the diff. For every changed function, query, component, and setting, find the screens and flows that call it, whether or not the change has a visible effect of its own. Use the `gs-blast-radius` skill's method when it is installed. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. Without it, search for every caller of each changed symbol, and follow data the search misses: a database column, an API response, a config key, or a feature flag. Each flow you find becomes a regression scenario in step 3.
 
 Some changes have no visible effect, such as a refactor, a renamed function, or a new index. Do not invent a new-behavior scenario for them. They get only regression scenarios.
 
@@ -213,7 +213,7 @@ The project's guidance, such as `AGENTS.md`, may name its own formats. When the 
 
 ### Pictures
 
-Add a picture when it shows the tester the path faster than words. Choose and draw it with the `gs-show-me` skill when it is installed. Without it, pick the smallest view that fits:
+Add a picture when it shows the tester the path faster than words. Choose and draw it with the `gs-show-me` skill when it is installed. Read its `SKILL.md` the same way you found `gs-blast-radius`'s in step 2. Without it, pick the smallest view that fits:
 
 - A Mermaid flowchart of the screens and choices, when the change adds or reorders steps a user takes.
 - A diff sketch of the screen's parts, when the change adds, moves, or removes fields or buttons.

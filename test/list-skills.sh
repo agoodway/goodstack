@@ -156,8 +156,9 @@ for snippet in (
 find_comments_skill = (find_comments_dir / "SKILL.md").read_text()
 if "Change no file." not in find_comments_skill:
     sys.exit("gs-find-bad-comments SKILL.md must stay read-only")
-if "disable-model-invocation" in find_comments_skill:
-    sys.exit("gs-find-bad-comments is called by other skills, so it stays model-invocable")
+# gs-find-bad-comments starts only when the user asks, so gs-no-comments must read its SKILL.md instead of starting it.
+if "read its `SKILL.md` instead of starting it" not in (root / "skills" / "gs-no-comments" / "SKILL.md").read_text():
+    sys.exit("gs-no-comments must read the installed gs-find-bad-comments SKILL.md")
 
 # gs-unslop differs from the pstack original only in its name line, so it has no hash pin.
 unslop_license = (root / "skills" / "gs-unslop" / "LICENSE").read_text()

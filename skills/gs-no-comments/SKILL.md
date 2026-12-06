@@ -18,7 +18,7 @@ Use the files or diff the user names. Otherwise use the current diff against the
 
 1. Get the report and make its deletions. Take the first of these that applies.
    - The user hands you a report that `gs-find-bad-comments` already made. Check that each comment it names is still where the report says.
-   - `gs-find-bad-comments` is installed. Start one subagent with the harness's subagent tools, and have it run that skill on the scope.
+   - `gs-find-bad-comments` is installed. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. Start one subagent with the harness's subagent tools, give it that path, and have it read the file and follow it on the scope.
    - `gs-find-bad-comments` is not installed. Stop before you change any file. Ask the user to install it with `npx skills add agoodway/goodstack --skill gs-find-bad-comments`, and to run this skill again. Do not judge the comments from memory of its rules.
 
    Use the model the user names, otherwise the strongest the harness reaches, otherwise the session's model. If the harness has no subagent tools, run the pass yourself and say so. Re-read every file in scope from disk first, and judge each comment against the rules alone, not against what you remember from this session. Write the report before you start step 2.

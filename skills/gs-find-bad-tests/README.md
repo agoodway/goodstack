@@ -2,7 +2,7 @@
 
 This skill reads a test suite and reports the tests that guard no behavior. It sorts each one into a category, gives it a verdict of delete, rewrite, or unsure, and says why. It changes no file.
 
-The agent can start this skill on its own, and other skills call it. `gs-prune-tests` uses its report to do the deleting and rewriting.
+The skill runs only when you ask for it, and other skills read it directly. `gs-prune-tests` uses its report to do the deleting and rewriting.
 
 ## Use cases
 
@@ -71,3 +71,4 @@ Both are MIT licensed. Copyright (c) 2026 Maze and Copyright (c) 2026 Matt Pococ
 - The skill lists production code that only the bad tests use, after it searches the whole repo for other uses.
 - A section splits large scopes into batches. Subagents read batches in parallel when the harness has them, on the models the user names, otherwise the strongest the harness reaches, otherwise the session's model. Without them, the batches run one after another in the session.
 - The report is a table of every bad test with its file, name, category, verdict, and reason. It ends by pointing to `gs-prune-tests` when that skill is installed.
+- The front matter has `disable-model-invocation: true`, and the description ends by saying to run only when the user asks for it. Other skills read its installed `SKILL.md` instead of starting it.

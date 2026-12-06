@@ -1,6 +1,7 @@
 ---
 name: gs-pr-show-me
-description: Explain what a pull request changes, in plain language with small pictures. Use when the user says "/gs-pr-show-me", or asks to be walked through a pull request or to understand what one does. Read-only.
+description: Explain what a pull request changes, in plain language with small pictures. Use when the user says "/gs-pr-show-me", or asks to be walked through a pull request or to understand what one does. Read-only. Only when the user asks for it.
+disable-model-invocation: true
 ---
 
 # PR show me
@@ -50,7 +51,7 @@ Work from the diff. The author's description is a claim about the change, and th
 
 ## 3. Explain
 
-Use the description shape from the `gs-pull-request` skill, read from the reviewer's side. When that skill is installed, take the meaning of each section from it. Without it, use this shape as written:
+Use the description shape from the `gs-pull-request` skill, read from the reviewer's side. When that skill is installed, take the meaning of each section from it. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. Without it, use this shape as written:
 
 ```markdown
 ## [title] (#[number])
@@ -89,7 +90,7 @@ Safe because: [the one fact, with file:line]
 
 ### Pictures
 
-Choose and draw each picture with the `gs-show-me` skill when it is installed. Without it, pick the smallest view that fits:
+Choose and draw each picture with the `gs-show-me` skill when it is installed. Read its `SKILL.md` the same way you found `gs-pull-request`'s. Without it, pick the smallest view that fits:
 
 - A diff sketch of the call tree when the change adds, removes, or reorders steps.
 - A diff sketch of the file tree when the layout is the change.

@@ -45,7 +45,7 @@ Run the draft through the `gs-unslop` skill before posting. The rules below are 
 
 When a picture makes the point faster than a sentence, add one. Pick the smallest view that fits, and put it directly under the sentence it supports. One view per comment is usually enough. A point that fits in a sentence needs no picture.
 
-Use the `gs-show-me` skill to choose and draw the view. The views below are the ones GitHub renders well in a comment, and they are the whole list when `gs-show-me` is not installed. Do not write an HTML file for a comment.
+Use the `gs-show-me` skill to choose and draw the view. It starts only when the user asks, so read its `SKILL.md` instead of starting it. Look in the harness's installed skills, then the project skills directories, such as `.cursor/skills/`, `.claude/skills/`, and `.agents/skills/`, then the user skill directories. The views below are the ones GitHub renders well in a comment, and they are the whole list when `gs-show-me` is not installed. Do not write an HTML file for a comment.
 
 - A `suggestion` block when the fix replaces exactly the lines the comment is anchored to. Anchor the comment to that whole range so the author can apply it in one click.
 

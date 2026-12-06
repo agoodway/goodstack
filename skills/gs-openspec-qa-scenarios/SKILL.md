@@ -1,6 +1,7 @@
 ---
 name: gs-openspec-qa-scenarios
-description: "Write QA scenarios from an OpenSpec change's proposal, design, and spec deltas, so the scenarios set the acceptance bar before or during implementation. Each Must scenario traces to a requirement and scenario in the change, and requirements with no observable check are flagged. The output has the same shape as gs-qa-scenarios, so its run mode and the project's verify-* skill can run either set. Use when the user asks for QA scenarios, acceptance scenarios, or a manual test plan for an OpenSpec change, wants to know how to check a change before it is built, asks what the implementation will be graded against, runs /gs-openspec-qa-scenarios, or names gs-openspec-qa-scenarios."
+description: "Write QA scenarios from an OpenSpec change's proposal, design, and spec deltas, so the scenarios set the acceptance bar before or during implementation. Each Must scenario traces to a requirement and scenario in the change, and requirements with no observable check are flagged. The output has the same shape as gs-qa-scenarios, so its run mode and the project's verify-* skill can run either set. Use when the user asks for QA scenarios, acceptance scenarios, or a manual test plan for an OpenSpec change, wants to know how to check a change before it is built, asks what the implementation will be graded against, runs /gs-openspec-qa-scenarios, or names gs-openspec-qa-scenarios. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 # QA scenarios from an OpenSpec change

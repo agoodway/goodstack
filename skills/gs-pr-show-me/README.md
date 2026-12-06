@@ -49,4 +49,4 @@ Add `-g` to install into your user skill directory instead of the current projec
 /gs-pr-show-me 482 the migration    # focus on one part
 ```
 
-The agent can also start it on its own, when you ask to be walked through a pull request. To post comments on the pull request, use `gs-pr-comment`. To look for defects, use `gs-review`.
+The skill runs only when you ask for it. To post comments on the pull request, use `gs-pr-comment`. To look for defects, use `gs-review`.

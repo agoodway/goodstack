@@ -1,6 +1,7 @@
 ---
 name: gs-show-me
-description: "Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. Use when the user says show me, asks for a diagram, wants to see how something fits together, or names gs-show-me."
+description: "Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts. Use when the user says show me, asks for a diagram, wants to see how something fits together, or names gs-show-me. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.

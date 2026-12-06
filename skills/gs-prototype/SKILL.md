@@ -1,6 +1,7 @@
 ---
 name: gs-prototype
-description: "Build a throwaway prototype to answer a design question. Use when the user asks for a spike or a quick prototype, wants to sanity-check whether a state model or logic feels right, wants to explore what a UI should look like, or names gs-prototype."
+description: "Build a throwaway prototype to answer a design question. Use when the user asks for a spike or a quick prototype, wants to sanity-check whether a state model or logic feels right, wants to explore what a UI should look like, or names gs-prototype. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 # Prototype

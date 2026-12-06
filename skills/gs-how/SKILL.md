@@ -1,6 +1,7 @@
 ---
 name: gs-how
-description: "Explain subsystem architecture, runtime flow, and onboarding mental models. Use when the user asks how X works, wants a code walkthrough before changing something, asks a placement, ownership, or layering question ('where should this live', 'which package owns this', 'is this the right layer'), or names gs-how. Use gs-why for motivation."
+description: "Explain subsystem architecture, runtime flow, and onboarding mental models. Use when the user asks how X works, wants a code walkthrough before changing something, asks a placement, ownership, or layering question ('where should this live', 'which package owns this', 'is this the right layer'), or names gs-how. Use gs-why for motivation. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 # How

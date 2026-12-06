@@ -1,6 +1,7 @@
 ---
 name: gs-find-bad-tests
-description: "Find the tests that guard no behavior and report them, without changing any file. Use when the user asks to find bad tests, audit a test suite, asks which tests are worth keeping or which could be pruned, wants a report before pruning, or names gs-find-bad-tests. To delete or rewrite the tests, use gs-prune-tests."
+description: "Find the tests that guard no behavior and report them, without changing any file. Use when the user asks to find bad tests, audit a test suite, asks which tests are worth keeping or which could be pruned, wants a report before pruning, or names gs-find-bad-tests. To delete or rewrite the tests, use gs-prune-tests. Only when the user asks for it."
+disable-model-invocation: true
 ---
 
 Find every test that guards no behavior, and report it. Change no file.
