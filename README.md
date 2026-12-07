@@ -2,7 +2,7 @@
 
 This repo publishes agent skills. They review and ship code, explain a codebase, test a design before you build it, and edit prose. Each skill installs on its own with the skills CLI. The source is `agoodway/goodstack`.
 
-The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Three skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Codex, Grok, and Claude tools it can ask for a second opinion. `gs-openspec-implement-tickets` names T3 Code, Amp, and Claude Code for its thread mode. `gs-council` names the T3 Code tools that can start its delegates.
+The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Three skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Grok, Claude, and Amp tools it can ask for a second opinion. `gs-openspec-implement-tickets` names T3 Code, Amp, and Claude Code for its thread mode. `gs-council` names the T3 Code tools that can start its delegates.
 
 Every skill name starts with `gs-`, so a skill from this repo never overwrites a same-named skill from another source.
 
