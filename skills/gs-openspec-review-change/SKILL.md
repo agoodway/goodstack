@@ -83,7 +83,7 @@ For each delta, note the capability, whether it is ADDED, MODIFIED, or REMOVED, 
 
 Start **two** specialists in parallel as subagents. Two is enough for a quick pass. Put the pre-read contents in each brief so the specialists start at once.
 
-Run the specialists on the models the user names, otherwise on the strongest model the harness reaches, otherwise on the session's model. When more than one provider is reachable, the two specialists may run on different providers.
+Run the specialists on the models the user names, otherwise on the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, otherwise on the strongest model the harness reaches, otherwise on the session's model. When more than one provider is reachable, the two specialists may run on different providers.
 
 If the harness has no subagent tools, run both specialist passes yourself in this session, one after the other. Re-read the change from disk before each pass, judge it against that pass's checks alone, and say so in the chat summary.
 

@@ -122,7 +122,7 @@ Then look for production code that only the bad tests use, such as a reset helpe
 
 **Large scopes**
 
-Work one file or one module at a time. When the harness has subagent tools, give each subagent its own files to read in parallel, and have each one return the same table the report uses below. Run the subagents on the models the user names, otherwise on the strongest model the harness reaches, otherwise on the session's model. Keep finding duplicates across batches for yourself, since no single subagent sees both copies. Without subagents, read the same batches one after another in this session.
+Work one file or one module at a time. When the harness has subagent tools, give each subagent its own files to read in parallel, and have each one return the same table the report uses below. Run the subagents on the models the user names, otherwise on the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, otherwise on the strongest model the harness reaches, otherwise on the session's model. Keep finding duplicates across batches for yourself, since no single subagent sees both copies. Without subagents, read the same batches one after another in this session.
 
 **3. Report**
 

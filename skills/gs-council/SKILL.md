@@ -14,9 +14,11 @@ and explore new ideas, skip fixes to code being replaced.
 Bring in three delegates to help with the user's request, usually for review
 or feedback. Use one strong model from each of three different providers, at
 high reasoning effort when the harness lets you set it. If the user's
-instructions name council members, use those. Otherwise pick the latest
-flagship model from each provider the harness reaches, for example Claude
-Opus, GPT Sol, and Gemini Pro.
+instructions name council members, use those. Otherwise take the models in
+`models.strong` of the project's `.goodstack.toml` that the harness reaches,
+in order, at most one per provider. Fill the seats left with the latest
+flagship model from each other provider the harness reaches, for example
+Claude Opus, GPT Sol, and Gemini Pro.
 
 Use the harness's subagent tools to start one delegate per model in parallel.
 In T3 Code, for example, use `orchestrator_capabilities` to resolve the

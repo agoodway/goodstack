@@ -28,7 +28,7 @@ Review the current conversation unless the user names another session.
 
 Start all four as subagents at once, using the harness's subagent tools. Pass each template verbatim, with the transcript path or the digest substituted where marked. Each reviewer returns its findings in its reply.
 
-If the user names models, use those. Otherwise run every reviewer on the strongest model the harness reaches. When more than one provider is reachable, run the Tooling reviewer on a different provider from the others. If the harness offers no model choice, use the session's model.
+If the user names models, use those. Otherwise run every reviewer on the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, or else the strongest model the harness reaches. When more than one provider is reachable, run the Tooling reviewer on a different provider from the others. If the harness offers no model choice, use the session's model.
 
 Reviewers need the session's MCP servers and connectors, to look up the tickets, chat threads, and traces the transcript cites. If the harness has a read-only subagent mode that removes that access, do not use it. Reviewers still write nothing.
 
@@ -36,7 +36,7 @@ If the harness has no subagent tools, apply each lens yourself, one at a time, f
 
 ## 3. Synthesize
 
-Start one more subagent on the strongest model the harness reaches. Pass `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. It returns an Accepted, Rejected, and Backlog list.
+Start one more subagent on the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, or else the strongest model the harness reaches. Pass `references/synthesizer.md` verbatim, with each reviewer's full output inlined where marked. It returns an Accepted, Rejected, and Backlog list.
 
 ## 4. Prefer structure over prose
 

@@ -17,7 +17,7 @@ With `--threads`, each frontier ticket runs in a **child**: a T3 Code child thre
 
 ## Schedule
 
-Keep up to `--parallel` children running (default 3). Whenever a slot is free, start a child for the next frontier ticket, in the order the changes were named, and move that ticket to in progress on the tracker. A ticket joins the frontier only after every blocker has **landed** (integrated onto the run branch and pushed), never when a blocker's child merely finishes.
+Keep up to `--parallel` children running (default: the config's `parallel`, otherwise 3). Whenever a slot is free, start a child for the next frontier ticket, in the order the changes were named, and move that ticket to in progress on the tracker. A ticket joins the frontier only after every blocker has **landed** (integrated onto the run branch and pushed), never when a blocker's child merely finishes.
 
 ### Child prompt
 

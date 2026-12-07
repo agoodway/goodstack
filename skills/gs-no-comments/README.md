@@ -61,3 +61,4 @@ Lauren Tan wrote this skill and its agent. The original sources are in the pstac
 - The scope uses the repository's default branch. The original defaulted to `main`.
 - The skill is named `gs-no-comments`, and its description says the pass is aggressive and points to `gs-deslop` for lighter cleanup.
 - The description says what the skill does, then when to use it in plain phrases and by name, so a harness that routes on the description alone, such as Amp, can find it. It says never to run unasked.
+- When the user names no model, the skill takes the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, before the strongest model the harness reaches. `gs-update` writes that file. The original had no settings file.

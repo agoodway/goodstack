@@ -51,7 +51,7 @@ Run `/gs-git-commit` first when the working tree is dirty, or pass `--commit` to
 /gs-pull-request --commit --approved
 ```
 
-The skill prints the title and body and waits for approval, then pushes the branch and opens a draft pull request. It updates an existing pull request for the branch instead of opening a second one. A request that includes `--approved`, or plainly says the pull request is already approved, skips that wait, opens or updates the draft, and then prints the title, the body, and the URL. A request that includes `--commit` commits the working tree before it writes the description. The two flags combine.
+The skill prints the title and body and waits for approval, then pushes the branch and opens a draft pull request. It updates an existing pull request for the branch instead of opening a second one. A request that includes `--approved`, or plainly says the pull request is already approved, skips that wait, opens or updates the draft, and then prints the title, the body, and the URL. A request that includes `--commit` commits the working tree before it writes the description. The two flags combine. A project that sets `draft = false` under `[pull-request]` in `.goodstack.toml` gets ready pull requests instead of drafts, unless you ask for a draft.
 
 ## Source
 

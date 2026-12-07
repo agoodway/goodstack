@@ -80,7 +80,7 @@ Take the first usable provider in the host's row:
 | Amp | Grok headless, Amp thread on another vendor's model |
 | Other or unknown | Grok headless, Claude headless |
 
-On Amp, the host's vendor is the vendor of the session's model. Never select the provider that is the host. If nothing in the row is usable, fall back to a generic subagent or a separate host pass.
+On Amp, the host's vendor is the vendor of the session's model. When the project's `.goodstack.toml` sets `providers` under `[review]`, use that list in place of the host's row: `grok` is Grok headless, `claude` is Claude headless, `amp-thread` is the Amp thread, and `claude-subagent` is the Claude subagent on another model. Never select the provider that is the host. If nothing in the row is usable, fall back to a generic subagent or a separate host pass.
 
 Every pass prompt is self-contained and includes the relevant diff, because the headless providers cannot run `git diff`:
 

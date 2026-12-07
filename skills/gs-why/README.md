@@ -60,3 +60,4 @@ Lauren Tan wrote this skill. The original source is the pstack plugin in the [Cu
 - `references/sources/code-archaeology.md` allows `grep -rn` where `rg` is not installed.
 - The skill no longer uses the cursor location to guess a vague target.
 - The description says what the skill does, then when to use it in plain phrases and by name, so a harness that routes on the description alone, such as Amp, can find it. It ends by saying to run only when the user asks for it.
+- When the user names no model, the skill takes the investigators' model from `models.fast` and the synthesizer's from `models.strong` in the project's `.goodstack.toml`, before its own defaults. `gs-update` writes that file. The original had no settings file.

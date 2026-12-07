@@ -4,7 +4,7 @@ This skill implements the tickets that [`gs-openspec-to-tickets`](../gs-openspec
 
 Default mode is serial. One ticket runs at a time in the current checkout, with one subagent per step. It follows [`gs-openspec-implement`](../gs-openspec-implement), and it runs once per ticket.
 
-Thread mode uses `--threads`. Each ticket runs in a T3 Code child thread that has its own worktree, in an Amp orb, or in a background subagent with its own worktree on harnesses that support one. Children run in parallel. `--parallel` sets the cap, and the default is 3. Children push ticket branches, and the orchestrator cherry-picks them onto the run branch.
+Thread mode uses `--threads`. Each ticket runs in a T3 Code child thread that has its own worktree, in an Amp orb, or in a background subagent with its own worktree on harnesses that support one. Children run in parallel. `--parallel` sets the cap. The default is `parallel` under `[openspec-implement-tickets]` in the project's `.goodstack.toml`, otherwise 3. Children push ticket branches, and the orchestrator cherry-picks them onto the run branch.
 
 The tracker decides which tickets are done. Supported trackers are GitHub, Linear, Jira, and local markdown. The orchestrator moves tickets to in progress, comments commits, and labels blocked tickets `needs-info`. Tickets close when the pull request merges.
 

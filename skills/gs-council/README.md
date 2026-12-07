@@ -54,5 +54,6 @@ Theo Browne wrote the skill this one is adapted from. The original source is `co
 - Three providers are preferred, not required. The original reports a missing provider instead of substituting. This version still reports it, then fills the empty seats with the strongest models the harness reaches. A council member the user names is still never substituted.
 - When the harness has no subagent tools, the skill tells the user and stops.
 - The original puts the council section before "the model and harness line" that tstack's other skills add to a pull request. This version puts it before such a line only when the description has one.
+- When the user names no council members, the skill seats the models in `models.strong` of the project's `.goodstack.toml` first, at most one per provider, then fills the rest with flagship models. `gs-update` writes that file. The original had no settings file.
 
 The model names in the skill, Claude Opus, GPT Sol, and Gemini Pro, are examples, as they are in the original.

@@ -49,7 +49,7 @@ Every reshape names code inside the scope and tells the truth about it. Invent n
 
 **Large scopes**
 
-Work one file or one module at a time. When the harness has subagent tools, give each subagent its own files to read in parallel, and have each one return the same tables the report uses below. Run the subagents on the models the user names, otherwise on the strongest model the harness reaches, otherwise on the session's model. Without subagents, read the same batches one after another in this session.
+Work one file or one module at a time. When the harness has subagent tools, give each subagent its own files to read in parallel, and have each one return the same tables the report uses below. Run the subagents on the models the user names, otherwise on the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, otherwise on the strongest model the harness reaches, otherwise on the session's model. Without subagents, read the same batches one after another in this session.
 
 **4. Report**
 

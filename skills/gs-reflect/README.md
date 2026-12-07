@@ -63,3 +63,4 @@ These parts differ from the sources:
 - The three original reviewer prompts change in one sentence each, which says what counts as a skill the session used. The judgment reviewer's friction item also names the instructions described above. The synthesizer prompt takes four inputs and has the wider routing table.
 - The `agents/openai.yaml` from `retro` is not included.
 - The description says what the skill does, then when to use it in plain phrases and by name, so a harness that routes on the description alone, such as Amp, can find it. It ends by saying to run only when the user asks for it.
+- When the user names no model, the skill takes the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, before the strongest model the harness reaches. `gs-update` writes that file. The original had no settings file.

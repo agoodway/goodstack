@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Investigate the motivation and intent behind code. The companion `gs-how` skill answers what the code does and how it works. `gs-why` answers what forces led to its shape.
 
-Run investigators and the synthesizer as subagents, using the harness's subagent tools. If the user names models, use those. Otherwise run investigators on a fast, capable model and the synthesizer on the strongest model the harness reaches. If the harness offers no model choice, use the session's model. If the harness has no subagent tools, run each investigation yourself, one source at a time, then synthesize, and say so.
+Run investigators and the synthesizer as subagents, using the harness's subagent tools. If the user names models, use those. Otherwise run investigators on the first model in `models.fast` of the project's `.goodstack.toml` that the harness reaches, or else a fast, capable model, and the synthesizer on the first reachable model in `models.strong` of that file, or else the strongest model the harness reaches. If the harness offers no model choice, use the session's model. If the harness has no subagent tools, run each investigation yourself, one source at a time, then synthesize, and say so.
 
 Subagents need the session's MCP servers and connectors. The MCP-backed investigators search through them, and the synthesizer spot-checks citations through them. **If the harness has a read-only subagent mode that removes that access, do not use it.** Investigators still shouldn't write anything.
 

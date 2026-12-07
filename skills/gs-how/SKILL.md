@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Explore the codebase to answer "how does X work?" questions. Produce architectural explanations at the level of a senior engineer onboarding onto a subsystem, enough to build a working mental model, not so much that it reads like annotated source code.
 
-Run explorers and explainers as read-only subagents, using the harness's subagent tools. If the user names models, use those. Otherwise run explorers on a fast, capable model and the explainer on the strongest model the harness reaches. If the harness offers no model choice, use the session's model. If the harness has no subagent tools, do the exploring and explaining yourself, in this session, from the same prompts, and say so.
+Run explorers and explainers as read-only subagents, using the harness's subagent tools. If the user names models, use those. Otherwise run explorers on the first model in `models.fast` of the project's `.goodstack.toml` that the harness reaches, or else a fast, capable model, and the explainer on the first reachable model in `models.strong` of that file, or else the strongest model the harness reaches. If the harness offers no model choice, use the session's model. If the harness has no subagent tools, do the exploring and explaining yourself, in this session, from the same prompts, and say so.
 
 ## 1. Assess complexity
 

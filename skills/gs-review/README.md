@@ -117,4 +117,6 @@ Fresh Eyes and verification run on a model other than the host when one is reach
 | Grok | Claude CLI |
 | Amp | Grok CLI, Amp child thread on another vendor's model |
 
+A project can replace the row with its own order by setting `providers` under `[review]` in `.goodstack.toml`, which `gs-update` writes. The host is still never its own second opinion.
+
 Amp's subagents run on the session's model, so on Amp the second opinion runs in a child orb thread on another vendor's model. That thread downloads the change from the review's thread and reads it without touching your working tree. The Grok and Claude CLIs must already be installed and authenticated. This skill never installs or authenticates them. Each runs headless with read-only file tools. If no provider is usable, the skill uses a generic subagent or a host pass and labels that pass as a fallback in the report.

@@ -25,7 +25,7 @@ Do not create or switch branches or worktrees in default mode. Every step uses t
 - With no argument, list active changes that have a `tickets.md` (`openspec list --json`, then check each change directory) and ask which to implement. That is the only question you ask before starting.
 - A name with no `tickets.md`, or a reference no index lists, is reported as not found; continue with the rest. Point the user at `/gs-openspec-to-tickets` for an unticketed change.
 - `--store <id>` applies to every OpenSpec command in the run. Pass it through. When no store is named, tell each OpenSpec subagent so, so it follows the store rules in the skill it reads.
-- `--threads` selects thread mode; `--parallel <n>` caps its concurrent children (default 3). See **Modes**.
+- `--threads` selects thread mode; `--parallel <n>` caps its concurrent children (default: `parallel` under `[openspec-implement-tickets]` in the project's `.goodstack.toml`, otherwise 3). See **Modes**.
 - `--worker <ticket> --base <branch>` is the internal entry point for thread-mode children. See **Worker mode**.
 
 ## Modes

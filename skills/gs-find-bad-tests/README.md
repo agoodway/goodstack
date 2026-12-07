@@ -72,3 +72,4 @@ Both are MIT licensed. Copyright (c) 2026 Maze and Copyright (c) 2026 Matt Pococ
 - A section splits large scopes into batches. Subagents read batches in parallel when the harness has them, on the models the user names, otherwise the strongest the harness reaches, otherwise the session's model. Without them, the batches run one after another in the session.
 - The report is a table of every bad test with its file, name, category, verdict, and reason. It ends by pointing to `gs-prune-tests` when that skill is installed.
 - The front matter has `disable-model-invocation: true`, and the description ends by saying to run only when the user asks for it. Other skills read its installed `SKILL.md` instead of starting it.
+- When the user names no model, the skill takes the first model in `models.strong` of the project's `.goodstack.toml` that the harness reaches, before the strongest model the harness reaches. `gs-update` writes that file. The original had no settings file.

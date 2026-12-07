@@ -20,7 +20,9 @@ Every candidate gets the same prompt, so the prompt is the contract.
    task. The rubric is for picking. Candidates see only the task.
 3. Pick the runners. If the user names models, use those. Otherwise run two
    candidates, each on a strong model from a different provider, at high
-   reasoning effort. Add candidates when the task spans several design
+   reasoning effort. Take them from `models.strong` in the project's
+   `.goodstack.toml` first, in order, skipping models the harness does not
+   reach and a second model from a provider already chosen. Add candidates when the task spans several design
    directions. If the harness reaches only one provider, or the work is
    generation-bound rather than judgment-sensitive, run every candidate on
    the same model. If a named model is unavailable, report it instead of

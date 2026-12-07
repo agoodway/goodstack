@@ -126,7 +126,7 @@ Before the body is final, read it again, including quoted code and command outpu
 
 ## Open it
 
-Read `--approved` from the request's prose. When the request includes `--approved`, or plainly says the pull request is already approved, skip the print-and-wait step. Open or update the pull request without waiting. The pull request stays a draft unless the user asks for a ready one.
+Read `--approved` from the request's prose. When the request includes `--approved`, or plainly says the pull request is already approved, skip the print-and-wait step. Open or update the pull request without waiting. The pull request stays a draft unless the user asks for a ready one or the project's settings turn drafts off.
 
 When a person invoked `/gs-pull-request` and the request is not already approved, print the title and body and wait for approval. Apply any edits they ask for and show the changed body again.
 
@@ -152,7 +152,7 @@ Add `--attach <path>` for each screenshot that Evidence references.
 
 The title is a conventional commit subject, `type: what changed`. Types are `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, and `style`.
 
-Default to a draft. Open a ready pull request only when the user asks.
+Default to a draft. Open a ready pull request only when the user asks, or when the project's `.goodstack.toml` sets `draft = false` under `[pull-request]`. Then leave out `--draft`. A user who asks for a draft still gets one.
 
 When the request was already approved, print the title, the body, and the pull request URL. Otherwise print the pull request URL on its own line.
 

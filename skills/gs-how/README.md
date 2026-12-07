@@ -54,3 +54,4 @@ Lauren Tan wrote this skill. The original source is the pstack plugin in the [Cu
 - The reference to the `poteto-mode` skill is gone.
 - The explainer prompt no longer names Cursor's file tools.
 - The description says what the skill does, then when to use it in plain phrases and by name, so a harness that routes on the description alone, such as Amp, can find it. It ends by saying to run only when the user asks for it. The `disable-model-invocation: true` line is kept.
+- When the user names no model, the skill takes the explorers' model from `models.fast` and the explainer's from `models.strong` in the project's `.goodstack.toml`, before its own defaults. `gs-update` writes that file. The original had no settings file.

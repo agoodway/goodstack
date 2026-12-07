@@ -63,11 +63,12 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 - [`gs-find-bad-tests`](skills/gs-find-bad-tests/README.md) reports the tests that guard no behavior, with a category, a verdict, and a reason for each. It changes no file.
 - [`gs-prune-tests`](skills/gs-prune-tests/README.md) deletes tests that guard no behavior and rewrites the ones that guard it the wrong way. It keeps regression, contract, and security tests, and the tests must pass before and after.
 - [`gs-reflect`](skills/gs-reflect/README.md) reviews a finished session with four reviewers. It routes each lasting lesson to a check, a coding standard, a skill edit, or a pointer in a steering file.
+- [`gs-update`](skills/gs-update/README.md) updates the goodstack skills you have installed and writes the project's settings to `.goodstack.toml`. Other skills read it for preferred models and a few defaults, and keep their own defaults without it.
 - [`gs-scratch`](skills/gs-scratch/README.md) manages a gitignored `.scratch` directory for temporary project files. The commands are `/gs-scratch bootstrap`, `/gs-scratch write`, `/gs-scratch edit`, and `/gs-scratch list`.
 
 ### Who starts a skill
 
-Thirty skills run only when you type the command: `gs-arena`, `gs-council`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, and `gs-qa-scenarios`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty say in their descriptions to run only when you ask for them.
+Thirty-one skills run only when you type the command: `gs-arena`, `gs-council`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-one say in their descriptions to run only when you ask for them.
 
 ## Install
 
@@ -103,7 +104,7 @@ Add `-g` to install into your user skill directory.
 
 ## Sources
 
-Eleven skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, and `gs-openspec-qa-scenarios`.
+Twelve skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, and `gs-update`.
 
 The other twenty-five come from skills that other people published. The originals have no `gs-` prefix. Each skill's own `README.md` gives the original's path and commit, and lists every change this repo made.
 
@@ -126,7 +127,7 @@ The other twenty-five come from skills that other people published. The original
 | `gs-show-me` | `show-me` in HumanLayer's skills | HumanLayer | It opens the HTML file on any operating system |
 | `gs-pr-comment` | `leaving-pr-comments` in tstack | Theo Browne | Added writing rules and small pictures |
 | `gs-council` | `council` in tstack | Theo Browne | It runs on any harness with subagents, and works with fewer than three providers |
-| `gs-prototype` | `prototype` in Matt Pocock's skills | Matt Pocock | The name |
+| `gs-prototype` | `prototype` in Matt Pocock's skills | Matt Pocock | The name, and a variant count from the project's settings |
 | `gs-codebase-design` | `codebase-design` in Matt Pocock's skills | Matt Pocock | One reference file runs without subagents |
 | `gs-improve-codebase-architecture` | `improve-codebase-architecture` in Matt Pocock's skills | Matt Pocock | The question loop and glossary handling are written into the skill instead of calling other skills, and it runs without subagents |
 | `gs-openspec-to-tickets` | `to-tickets` in Matt Pocock's skills | Matt Pocock | Rebuilt around OpenSpec changes |
