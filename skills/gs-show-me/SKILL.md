@@ -115,7 +115,31 @@ function expandSkill(command: string): string {
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file — a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components; use real labels and data; support desktop and mobile. Name it `show-me-{description}.html`. Then open it for the user with the harness's own preview or browser tool, or with the system opener: `open` on macOS, `xdg-open` on Linux, `start` on Windows. If you cannot open it, give the user the path.
+- Write one focused HTML file when text can't make the point: a visual UI or layout, two or more options or states to compare side by side, numbers with a trend, or a graph with more than about a dozen nodes.
+
+  Pick the layout that fits the point:
+
+  - **Before and after**: two columns, with the change highlighted.
+  - **Annotated mock**: the real UI, with numbered callouts.
+  - **Options**: one card for each choice, with the same fields on each, and the recommended one marked.
+  - **Stepper**: a short slide deck that steps through a flow or sequence.
+  - **Chart**: for numbers. Label the axes and use the real data.
+
+  Build it like this:
+
+  - Make the page self-contained. Write the CSS and SVG inline, and load any library from a CDN with a pinned version. Don't start a server.
+  - Match the product's colors, type, spacing, and components. Support light and dark modes, and widths from phone to desktop.
+  - Use real labels and data. Leave out placeholder text.
+  - Write the file to the temp directory as `show-me-{description}.html`, so nothing lands in the repository. Resolve the directory from `$TMPDIR`, then `/tmp`, or `%TEMP%` on Windows.
+  - When the user follows up on the same point, update this file instead of writing a new one.
+
+  Show it to the user:
+
+  1. If the harness can render HTML in the conversation, render it there.
+  2. Otherwise, open it with the harness's preview or browser tool, or with the system opener: `open` on macOS, `xdg-open` on Linux, `start` on Windows.
+  3. Publish it to a shareable page only when the user says someone else will read it.
+
+  If the harness can take a screenshot, look at the page once before you hand it over. Always give the user the file's absolute path.
 
 ### guidance
 
