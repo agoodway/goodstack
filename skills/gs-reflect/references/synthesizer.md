@@ -19,7 +19,8 @@ Apply each criterion to every finding:
 - Existing-skill-first: propose `new skill:` only when no existing skill is a real home, the pattern recurs, and the topic deserves its own skill.
 - Convergence: findings echoed by 2+ reviewers carry higher confidence. Singletons must clear a higher bar on the other criteria.
 - Decision-changing: a future agent does something different because of the edit, not just reads more text.
-- Structural-mechanism check: route to `check:` when a lint rule, script, hook, or CI job could enforce the rule cheaply in this repo. Reject as `structural` when a mechanism already enforces it. Route to Backlog when the mechanism is out of this repo's reach. Prose is for things mechanisms cannot enforce.
+- Structural-mechanism check: route to `check:` when a lint rule, script, hook, or CI job could enforce the rule cheaply in this repo. Reject as `structural` when a mechanism already enforces it. Route to Backlog when the mechanism is out of this repo's reach. Prose is for things mechanisms cannot enforce. A check earns its place only when it catches real mistakes. A proposed check that would only repeat work gets the Routing "keep in review only", so the rule stays with the reviewer, or goes to Backlog.
+- Wording: each proposed prose rule (a skill edit, a coding standard, a pointer, or a doc) states the goal, the reason, and when it applies, and leaves the method to the agent. When the finding holds up, reword its rule to fit before accepting it. Reject as `prescriptive` a rule that only works as a description of how to do the work, with no outcome to state. Reject as `hobbling` a rule that adds cost without changing the outcome, such as an extra pass for the agent to check its own work, a required subagent, or an effort booster such as IMPORTANT, MUST, or CRITICAL.
 - Smallest home: a steering file loaded into every agent's context takes navigation pointers only. A judgment call the reviewer enforces goes in the coding standards file. Detail goes in a doc or a skill.
 - Skill-was-used: for a skill routing, accept only findings that route to a skill, tool, or MCP the parent invoked in the transcript. If the skill wasn't used but should have been, route to `tune description: <skill path>`. If neither, reject as `skill-not-used`.
 - Cost shown: a finding that an instruction got in the way (an extra self-check, a review step in the middle of the work, a fixed step order, required delegation or a fixed role, an effort booster, or a limit that made the agent stop early) needs transcript evidence of its cost, such as repeated lookups, extra tool calls, an early stop, or the agent ignoring the rule. Reject as `no-cost-shown` without it. Reject as `load-bearing` when the transcript shows the instruction catching a real mistake. Route an accepted one to `remove:`, or to the skill path when the instruction lives in a skill, and say whether to delete it, loosen it to the goal, the reason, and the completion criteria, or make the delegation optional.
@@ -59,7 +60,7 @@ One row per finding, most severe first. The user approves row by row.
 
 For each rejected finding:
 - Principle: <one sentence>
-- Reason: <durability | specificity | existing-skill-first | convergence | decision-changing | structural | duplicate | skill-not-used | already-covered | no-cost-shown | load-bearing>
+- Reason: <durability | specificity | existing-skill-first | convergence | decision-changing | structural | duplicate | skill-not-used | already-covered | no-cost-shown | load-bearing | hobbling | prescriptive>
 
 ## Backlog
 

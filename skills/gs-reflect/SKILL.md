@@ -15,7 +15,7 @@ Skip when the session was trivial or off-topic, or when an existing skill covere
 Review the current conversation unless the user names another session.
 
 - If the harness keeps the session's transcript as a file and tells you where, pass that path. Look only in this project's transcript directory. Do not search other projects' transcripts, which hold private chats from unrelated work.
-- Otherwise pass a digest. Include the user's messages and corrections verbatim, the `SKILL.md` path of each skill the session loaded, the steering files in play, the tool calls that failed with their errors, and the tool calls that were slow or large.
+- Otherwise pass a digest. Include the user's messages and corrections verbatim, the `SKILL.md` path of each skill the session loaded, the steering files in play, the tool calls that failed with their errors, the tool calls that were slow or large, and the problems the agent reported with the task or its environment, such as a missing file, a failed credential, a tool that failed silently, or a limit that ran out.
 
 ## 2. Start four reviewers in parallel
 
@@ -40,10 +40,12 @@ Start one more subagent on the strongest model the harness reaches. Pass `refere
 
 ## 4. Prefer structure over prose
 
-Check every Accepted row before you present it. A rule that a tool can enforce does not belong in prose.
+Check every Accepted row before you present it. A rule that a tool can enforce does not belong in prose, as long as the check catches real mistakes.
 
 - A mechanical rule (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) becomes a check: a rule in the repo's own linter, a pre-commit hook, or a CI job, whichever is cheapest given what the repo already runs. Reroute the row to `check:`.
+- A proposed check that catches no real mistake and only adds repeated work is not worth building. Mark the row "keep in review only", so the rule stays with the reviewer, or move it to Backlog.
 - A judgment call that no check could make stays as a coding standard or a skill edit.
+- Word each prose rule as the goal, the reason, and when it applies, so the agent can tell when the rule matters and decide how to meet it. Rewrite a row that tells the agent how to do the work, adds steps for the agent to check its own work again, requires a subagent, or leans on effort boosters such as IMPORTANT, MUST, or CRITICAL.
 - A steering file loaded into every agent's context carries navigation pointers and little else. Reroute anything longer to a doc, a standard, or a skill.
 
 ## 5. Approve and apply
@@ -65,7 +67,7 @@ Apply each approved row by its Routing:
 
 Never edit a skill in a plugin cache or another installed copy that an update would overwrite. Show the destination before approval: the project's skill directory for this harness, such as `.claude/skills/<skill>/`, `.agents/skills/<skill>/`, `.cursor/skills/<skill>/`, or `.grok/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a pull request or push.
 
-Write skill and steering text for an agent reader: short, imperative, one rule per line. Use a `writing-for-agents` skill when one is installed.
+Write skill and steering text for an agent reader: goal and reason first, no boosters, short, imperative, one rule per line. Use a `writing-for-agents` skill when one is installed.
 
 If the environment has a `SKILL.md` validator, run it on every skill you touched.
 
