@@ -55,6 +55,8 @@ fast = ["claude-sonnet-5-5"]
 [review]
 # Second-opinion providers in order. Replaces the host's row. Values: grok, claude, amp-thread, claude-subagent.
 providers = ["grok", "claude"]
+# true lets the Amp thread second opinion spend Amp credits when no subscription or key of yours serves another vendor's model.
+amp_credits = false
 
 [openspec-implement-tickets]
 # Most children that run at once in thread mode.
@@ -74,6 +76,7 @@ draft = true
 | `models.strong` | The strongest model the harness reaches | `gs-arena`, `gs-council`, `gs-find-bad-comments`, `gs-find-bad-tests`, `gs-how`, `gs-no-comments`, `gs-openspec-review-change`, `gs-prune-tests`, `gs-reflect`, `gs-why` |
 | `models.fast` | A fast, capable model the harness reaches | `gs-how`, `gs-why` |
 | `review.providers` | The host's row in `gs-review` | `gs-review` |
+| `review.amp_credits` | `false` | `gs-review` |
 | `openspec-implement-tickets.parallel` | 3 | `gs-openspec-implement-tickets` |
 | `prototype.variants` | 3 | `gs-prototype` |
 | `pull-request.draft` | `true` | `gs-pull-request` |
@@ -83,6 +86,7 @@ Rules for the values:
 - `version` is 1. Write it in every file.
 - A model entry is a name the harness uses for the model, such as `claude-opus-5-5`, `anthropic/claude-opus-5-5`, or `opus`. A skill skips an entry it cannot match to a model the harness reaches. A model the user names in a request always wins over the file.
 - `review.providers` holds only `grok`, `claude`, `amp-thread`, and `claude-subagent`. `gs-review` still skips the provider that is the host and any provider that is not usable.
+- `amp_credits` is `true` or `false`. `gs-review` reads it from the file as it is at the review's base: `HEAD` for uncommitted changes, and the merge-base for a review of a branch against a ref. A branch review such as `/gs-review main` also reads it at the tip of `main` and spends only when both say `true`. Tell the user it applies to reviews of uncommitted work once committed, that turning it off on the base branch applies to branch reviews at once, and that turning it on reaches a branch cut earlier only after the branch rebases onto or merges that commit. Credits it allows pay for inference; the child's orb is billed on its own.
 - `parallel` is a whole number of at least 1, and `variants` is a whole number from 2 to 5.
 
 ## Write the settings

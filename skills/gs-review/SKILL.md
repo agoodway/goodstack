@@ -80,7 +80,7 @@ Take the first usable provider in the host's row:
 | Amp | Grok headless, Amp thread on another vendor's model |
 | Other or unknown | Grok headless, Claude headless |
 
-On Amp, the host's vendor is the vendor of the session's model. When the project's `.goodstack.toml` sets `providers` under `[review]`, use that list in place of the host's row: `grok` is Grok headless, `claude` is Claude headless, `amp-thread` is the Amp thread, and `claude-subagent` is the Claude subagent on another model. Never select the provider that is the host. If nothing in the row is usable, fall back to a generic subagent or a separate host pass.
+On Amp, the host's vendor is the vendor of the session's model. When the project's `.goodstack.toml` sets `providers` under `[review]`, use that list in place of the host's row: `grok` is Grok headless, `claude` is Claude headless, `amp-thread` is the Amp thread, and `claude-subagent` is the Claude subagent on another model. The Amp thread spends Amp credits on inference only when `amp_credits = true` under `[review]` in the file as it is at the base, and also at the ref's tip for a branch review; otherwise it runs only on a model the user's own subscription or key serves. Never select the provider that is the host. If nothing in the row is usable, fall back to a generic subagent or a separate host pass.
 
 Every pass prompt is self-contained and includes the relevant diff, because the headless providers cannot run `git diff`:
 
@@ -91,7 +91,7 @@ Pass the prompt using an argument-safe execution mechanism; never allow prompt, 
 
 The commands, read-only controls, availability checks, and timeout for each provider are in [references/providers.md](references/providers.md). Read its availability section, then only the section for the provider you are about to use.
 
-Record the provider actually used and label it accurately in the report: `Grok CLI`, `Claude CLI`, `Amp thread on [model]`, `Claude [model] subagent (cross-tier)`, `generic subagent`, or `host fallback`. Only the first three are cross-vendor second opinions when the host is a different vendor; never describe a fallback as one.
+Record the provider actually used and label it accurately in the report: `Grok CLI`, `Claude CLI`, `Amp thread on [model] ([what paid])`, `Claude [model] subagent (cross-tier)`, `generic subagent`, or `host fallback`. Only the first three are cross-vendor second opinions when the host is a different vendor; never describe a fallback as one.
 
 ## Phase 2: Select roles and launch
 

@@ -62,6 +62,7 @@ fast = ["claude-sonnet-5-5"]
 
 [review]
 providers = ["grok", "claude"]
+amp_credits = false
 
 [openspec-implement-tickets]
 parallel = 3
@@ -78,6 +79,7 @@ draft = true
 | `models.strong` | The models that skills use where they would pick the strongest model the harness reaches, strongest first. A skill skips a model the harness does not reach. |
 | `models.fast` | The models that the explorers in `gs-how` and the investigators in `gs-why` use. |
 | `review.providers` | The second-opinion providers `gs-review` tries, in order: `grok`, `claude`, `amp-thread`, and `claude-subagent`. |
+| `review.amp_credits` | `true` lets `gs-review`'s Amp thread spend Amp credits on inference when none of your subscriptions or API keys serves another vendor's model. The child thread's orb is billed on its own either way. By default it skips to the next provider instead. `gs-review` reads the committed value: at `HEAD` for uncommitted work, and for `/gs-review main` both at the branch's merge-base and on `main` now, spending only when both allow it. Turning it off on `main` applies at once, and turning it on reaches an older branch after it rebases or merges. A subscription at its usage limit, or an Enterprise fee on your own connections, can still draw Amp credits. |
 | `openspec-implement-tickets.parallel` | The default for `--parallel` in thread mode. |
 | `prototype.variants` | How many UI variants a prototype builds, from 2 to 5. |
 | `pull-request.draft` | `false` opens ready pull requests instead of drafts. |
