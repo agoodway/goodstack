@@ -12,7 +12,7 @@ Scan for:
 - Codebase knowledge gained (architecture, gotchas, patterns)
 - Tool/library quirks discovered
 - Decisions and their rationale
-- Friction in skill execution, orchestration, or delegation
+- Friction in skill execution, orchestration, or delegation, including instructions that cost the session something without helping: telling the agent to check its own work again, review steps in the middle of the work, a fixed order of steps, required delegation or fixed specialist roles, effort boosters such as IMPORTANT, MUST, or CRITICAL, and limits that made the agent stop before the work was done. Cite the cost from the transcript, such as repeated lookups, extra tool calls, an early stop, or the agent ignoring the rule. The principle can be to delete the instruction, to replace fixed steps with the goal, the reason, and the completion criteria, or to make a delegation optional.
 - Repeated manual steps that could be automated or encoded
 
 ## Scope to skills and tools the session actually used

@@ -60,7 +60,7 @@ Apply each approved row by its Routing:
 - **`check: <mechanism>`.** Build the lint rule, hook, or CI job, run it, and show that it fails on the mistake the session made.
 - **`coding standard: <file>`.** Add or change the rule in the file the reviewer reads, such as `CODING_STANDARDS.md`.
 - **`pointer: <steering file>` or `doc: <path>`.** Add one line that points at the right file, or put the detail in a doc that an existing file points at. Look for an existing doc before writing a new one.
-- **`remove: <file>`.** Delete the instruction that changes no behavior, or move it to the place its Routing names.
+- **`remove: <file>`.** Make the change the row names. Delete an instruction that changes no behavior or that cost the session something without helping. Loosen a fixed sequence of steps by rewriting it as the goal, the reason, and the completion criteria. Make a required delegation optional, so the agent delegates when it helps. Or move the instruction to the place its Routing names.
 - **`access: <what>`.** Give the agent the information it lacked, such as dev server logs written to a file or read-only access to a service. Ask before granting access to anything outside the repo.
 
 Never edit a skill in a plugin cache or another installed copy that an update would overwrite. Show the destination before approval: the project's skill directory for this harness, such as `.claude/skills/<skill>/`, `.agents/skills/<skill>/`, `.cursor/skills/<skill>/`, or `.grok/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a pull request or push.
