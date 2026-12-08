@@ -14,6 +14,7 @@ Look for candidates in these categories:
 - **Steering files**: are there instructions in `AGENTS.md` or `CLAUDE.md`, in the repo or in the user's global scope, that should move to coding standards or automated checks? Use when a steering file is particularly large.
 - **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is any custom tooling (a CLI, an MCP server) particularly token-inefficient? Use when the agent made an expensive tool call.
 - **No-ops**: look for instructions in steering files that do not change the agent's behavior. Use when the steering files are large and unwieldy.
+- **Instructions that got in the way**: look for instructions in steering files, skills, or subagent prompts that cost the session something and gave nothing back. Kinds to look for: telling the agent to check its own work again, review steps in the middle of the work, a fixed order of steps, required delegation or fixed specialist roles, effort boosters such as IMPORTANT, MUST, or CRITICAL, and limits that made the agent stop before the work was done. Cite the cost from the transcript: repeated lookups, extra tool calls, an early stop, or the agent ignoring the rule. Skip an instruction when the transcript shows no cost, or when it caught a real mistake. Use when the agent followed an instruction that slowed it down, or worked around one.
 - **Information access**: look for ways to increase the agent's access to information, such as dev server logs written to a file, or read-only access to a third-party service. Use when a crucial piece of information was not available to the agent.
 
 ## Implementation and review
@@ -29,8 +30,8 @@ All work goes through two stages. The implementing agent has the most context pr
 
 List each candidate. For each:
 - Principle: one sentence naming the gap in the environment.
-- Evidence: the exact moment in the transcript that showed it (turn number or short quote), or the file and line of the steering text in question.
-- Routing: one of `check: <linter rule | pre-commit hook | CI job>`, `coding standard: <file>`, `pointer: <steering file>`, `doc: <path>`, `remove: <file and instruction>`, `access: <what to expose>`, or a skill routing (`<SKILL.md path>`, `tune description: <skill path>`, `new skill: <kebab-name>`).
+- Evidence: the exact moment in the transcript that showed it (turn number or short quote), or the file and line of the steering text in question. For an instruction that got in the way, give both the file and line of the instruction and the moment in the transcript that shows its cost.
+- Routing: one of `check: <linter rule | pre-commit hook | CI job>`, `coding standard: <file>`, `pointer: <steering file>`, `doc: <path>`, `remove: <file and instruction>`, `access: <what to expose>`, or a skill routing (`<SKILL.md path>`, `tune description: <skill path>`, `new skill: <kebab-name>`). A `remove:` routing says which change it wants: delete the instruction, loosen it by rewriting fixed steps as the goal, the reason, and the completion criteria, make a required delegation optional, or move the instruction to another file.
 
 Skip trivial things and implementation details that drift: specific SHAs, version numbers, exact byte counts. Order the list by severity, most severe first.
 

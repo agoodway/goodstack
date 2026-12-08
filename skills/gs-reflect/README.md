@@ -55,9 +55,10 @@ These parts differ from the sources:
 
 - `retro` becomes a fourth reviewer, the environment lens, in `references/environment-reviewer.md`. Its text is Matt Pocock's categories and reference notes, put into the same prompt shape as the other three.
 - A finding can be routed to a check, a coding standard, a pointer or doc, a removal, or wider access to information, as well as to a skill. In `reflect` a rule that a tool could enforce went to the backlog. Here it becomes a check to build.
+- The environment and judgment reviewers also look for instructions that cost the session something without helping, such as extra self-checks, fixed step order, required delegation, and effort boosters. A removal can delete such an instruction, loosen it to a goal with completion criteria, or make a delegation optional. The idea comes from Lance Martin's post [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) on claude.dev. The wording here is new, and no text is taken from the post.
 - Models are chosen in prose. The skill does not read `pstack-models.mdc` or name model slugs.
 - Cursor Task tool fields, the Cursor transcript layout, and the references to `create-skill`, `poteto-mode`, and `writing-for-agents` are replaced by instructions any harness can follow.
 - Backlog items are listed for you. `reflect` filed them to a tracker without waiting.
-- The three original reviewer prompts change in one sentence each, which says what counts as a skill the session used. The synthesizer prompt takes four inputs and has the wider routing table.
+- The three original reviewer prompts change in one sentence each, which says what counts as a skill the session used. The judgment reviewer's friction item also names the instructions described above. The synthesizer prompt takes four inputs and has the wider routing table.
 - The `agents/openai.yaml` from `retro` is not included.
 - The description says what the skill does, then when to use it in plain phrases and by name, so a harness that routes on the description alone, such as Amp, can find it. It ends by saying to run only when the user asks for it.

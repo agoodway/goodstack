@@ -22,6 +22,7 @@ Apply each criterion to every finding:
 - Structural-mechanism check: route to `check:` when a lint rule, script, hook, or CI job could enforce the rule cheaply in this repo. Reject as `structural` when a mechanism already enforces it. Route to Backlog when the mechanism is out of this repo's reach. Prose is for things mechanisms cannot enforce.
 - Smallest home: a steering file loaded into every agent's context takes navigation pointers only. A judgment call the reviewer enforces goes in the coding standards file. Detail goes in a doc or a skill.
 - Skill-was-used: for a skill routing, accept only findings that route to a skill, tool, or MCP the parent invoked in the transcript. If the skill wasn't used but should have been, route to `tune description: <skill path>`. If neither, reject as `skill-not-used`.
+- Cost shown: a finding that an instruction got in the way (an extra self-check, a review step in the middle of the work, a fixed step order, required delegation or a fixed role, an effort booster, or a limit that made the agent stop early) needs transcript evidence of its cost, such as repeated lookups, extra tool calls, an early stop, or the agent ignoring the rule. Reject as `no-cost-shown` without it. Reject as `load-bearing` when the transcript shows the instruction catching a real mistake. Route an accepted one to `remove:`, or to the skill path when the instruction lives in a skill, and say whether to delete it, loosen it to the goal, the reason, and the completion criteria, or make the delegation optional.
 - Already-covered: read the target skill before accepting any body-edit row. If the proposal duplicates clear, well-placed existing guidance, reject as `already-covered`, because the issue is execution, not the skill. If the existing guidance is buried, weak, or easy to skip past, accept the row but reframe the proposal as a wording / placement improvement that makes it fire (not a duplicate addition).
 
 Drop (implementation details that drift):
@@ -49,6 +50,7 @@ Output exactly the format below. No preamble, no narration. One sentence per cel
 | <judgment call a review missed> | <the rule, as the reviewer should read it> | <coding standard: <file + section>> |
 | <information that took long to find> | <one line pointing at it> | <pointer: <steering file>> or <doc: <path>> |
 | <instruction that changes no behavior, or sits in the wrong file> | <delete it, or move it> | <remove: <file and instruction>> |
+| <instruction that cost the session something without helping, and the cost the transcript shows> | <delete it, rewrite its fixed steps as the goal, the reason, and the completion criteria, or make the delegation optional> | <remove: <file and instruction>> |
 | <information the agent could not reach> | <what to expose, and how> | <access: <what>> |
 
 One row per finding, most severe first. The user approves row by row.
@@ -57,7 +59,7 @@ One row per finding, most severe first. The user approves row by row.
 
 For each rejected finding:
 - Principle: <one sentence>
-- Reason: <durability | specificity | existing-skill-first | convergence | decision-changing | structural | duplicate | skill-not-used | already-covered>
+- Reason: <durability | specificity | existing-skill-first | convergence | decision-changing | structural | duplicate | skill-not-used | already-covered | no-cost-shown | load-bearing>
 
 ## Backlog
 
