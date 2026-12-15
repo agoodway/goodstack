@@ -56,6 +56,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 - [`gs-no-comments`](skills/gs-no-comments/README.md) deletes nearly every comment in a diff and fixes the code that needed one. It is a deliberate, aggressive pass, where `gs-deslop` is the lighter cleanup.
 - [`gs-find-bad-comments`](skills/gs-find-bad-comments/README.md) reports the comments and lint or type suppressions that should be removed, with a kind, a verdict, and a reason for each. It changes no file.
 - [`gs-show-me`](skills/gs-show-me/README.md) explains the current topic with the smallest picture that fits. The picture is a tree, a diagram, a diff, or one HTML file.
+- [`gs-status-report`](skills/gs-status-report/README.md) shows progress in a text diagram, then summarizes what the agent verified, what remains, and what blocks the work.
 - [`gs-wait-what`](skills/gs-wait-what/README.md) makes the agent say its last message again in plain language, with the context you are missing.
 
 ### Housekeeping
@@ -68,7 +69,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 
 ### Who starts a skill
 
-Thirty-one skills run only when you type the command: `gs-arena`, `gs-council`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-one say in their descriptions to run only when you ask for them.
+Thirty-two skills run only when you type the command: `gs-arena`, `gs-council`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-status-report`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-two say in their descriptions to run only when you ask for them.
 
 ## Install
 
@@ -104,7 +105,7 @@ Add `-g` to install into your user skill directory.
 
 ## Sources
 
-Twelve skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, and `gs-update`.
+Thirteen skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-status-report`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, and `gs-update`.
 
 The other twenty-five come from skills that other people published. The originals have no `gs-` prefix. Each skill's own `README.md` gives the original's path and commit, and lists every change this repo made.
 
