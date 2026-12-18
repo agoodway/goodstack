@@ -64,7 +64,7 @@ A project may keep its own review guidance in a `REVIEW.md`. Look for one:
 git ls-files --full-name --cached --others --exclude-standard --with-tree=[base] ':(top,glob)**/REVIEW.md'
 ```
 
-No output means the project has none: continue to Phase 2. Otherwise read [references/review-md.md](references/review-md.md) and apply it before Phase 2. It changes the changed-file list, role selection, the QA execution commands, the scope packet, and the report's Evidence.
+No output means the project has none: continue to The request. Otherwise read [references/review-md.md](references/review-md.md) and apply it before Phase 2. It changes the changed-file list, role selection, the QA execution commands, the scope packet, and the report's Evidence.
 
 ### The request
 
