@@ -63,7 +63,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 
 - [`gs-find-bad-tests`](skills/gs-find-bad-tests/README.md) reports the tests that guard no behavior, with a category, a verdict, and a reason for each. It changes no file.
 - [`gs-prune-tests`](skills/gs-prune-tests/README.md) deletes tests that guard no behavior and rewrites the ones that guard it the wrong way. It keeps regression, contract, and security tests, and the tests must pass before and after.
-- [`gs-reflect`](skills/gs-reflect/README.md) reviews a finished session with four reviewers. It routes each lasting lesson to a check, a coding standard, a skill edit, or a pointer in a steering file.
+- [`gs-reflect`](skills/gs-reflect/README.md) reviews a finished session with four reviewers. It routes each lasting lesson to a check, a coding standard, review guidance in `REVIEW.md`, a skill edit, or a pointer in a steering file.
 - [`gs-update`](skills/gs-update/README.md) updates the goodstack skills you have installed and writes the project's settings to `.goodstack.toml`. Other skills read it for preferred models and a few defaults, and keep their own defaults without it.
 - [`gs-scratch`](skills/gs-scratch/README.md) manages a gitignored `.scratch` directory for temporary project files. The commands are `/gs-scratch bootstrap`, `/gs-scratch write`, `/gs-scratch edit`, and `/gs-scratch list`.
 
@@ -133,7 +133,7 @@ The other twenty-five come from skills that other people published. The original
 | `gs-improve-codebase-architecture` | `improve-codebase-architecture` in Matt Pocock's skills | Matt Pocock | The question loop and glossary handling are written into the skill instead of calling other skills, and it runs without subagents |
 | `gs-openspec-to-tickets` | `to-tickets` in Matt Pocock's skills | Matt Pocock | Rebuilt around OpenSpec changes |
 | `gs-wait-what` | `bro` in pstack, and `wait-what` in Matt Pocock's skills | Lauren Tan and Matt Pocock | New text that merges both |
-| `gs-reflect` | `reflect` in pstack, and `retro` in Matt Pocock's skills | Lauren Tan and Matt Pocock | `retro` becomes a fourth reviewer, and a lesson can become a check or a coding standard |
+| `gs-reflect` | `reflect` in pstack, and `retro` in Matt Pocock's skills | Lauren Tan and Matt Pocock | `retro` becomes a fourth reviewer, and a lesson can become a check, a coding standard, or review guidance in `REVIEW.md` |
 | `gs-find-bad-tests` | `prune-tests` in Caldo's skills, and `tests.md` and `mocking.md` from `tdd` in Matt Pocock's skills | Maze and Matt Pocock | The finding half of `prune-tests`, as a report that changes no file. `tests.md` adds examples and the traits a rewrite should have, and `mocking.md` adds how to judge a mock |
 | `gs-prune-tests` | `prune-tests` in Caldo's skills, and `tests.md` and `mocking.md` from `tdd` in Matt Pocock's skills | Maze and Matt Pocock | Adds a scope, a green baseline, mutation checks, a keep list, batches, and a final report. It finds the tests with `gs-find-bad-tests`. `tests.md` adds the traits of a rewritten test, and `mocking.md` adds where a mock may sit |
 

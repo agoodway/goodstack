@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Reflect
 
-Mine a session for durable learnings, then route each one to a change in the agent's environment, so the next run goes better. The environment is everything a future agent starts with: automated checks, coding standards, skills, docs, steering files such as `AGENTS.md` and `CLAUDE.md`, and the tools it can reach.
+Mine a session for durable learnings, then route each one to a change in the agent's environment, so the next run goes better. The environment is everything a future agent starts with: automated checks, coding standards, review guidance in `REVIEW.md`, skills, docs, steering files such as `AGENTS.md` and `CLAUDE.md`, and the tools it can reach.
 
 Skip when the session was trivial or off-topic, or when an existing skill covered it and the agent followed that skill correctly. One-offs are not learnings.
 
@@ -44,8 +44,9 @@ Check every Accepted row before you present it. A rule that a tool can enforce d
 
 - A mechanical rule (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) becomes a check: a rule in the repo's own linter, a pre-commit hook, or a CI job, whichever is cheapest given what the repo already runs. Reroute the row to `check:`.
 - A proposed check that catches no real mistake and only adds repeated work is not worth building. Mark the row "keep in review only", so the rule stays with the reviewer, or move it to Backlog.
-- A judgment call that no check could make stays as a coding standard or a skill edit.
-- Word each prose rule as the goal, the reason, and when it applies, so the agent can tell when the rule matters and decide how to meet it. Rewrite a row that tells the agent how to do the work, adds steps for the agent to check its own work again, requires a subagent, or leans on effort boosters such as IMPORTANT, MUST, or CRITICAL.
+- A judgment call that no check could make, and that humans and reviewers share, stays as a coding standard or a skill edit.
+- A lesson only a reviewer needs at review time goes to `REVIEW.md`. A project-specific failure mode a reviewer should look for goes under `Look for`. An issue the project has accepted goes under `Below the bar`. Reroute the row to `review guidance: REVIEW.md [Look for | Below the bar]`.
+- Word each prose rule as the goal, the reason, and when it applies, so the agent can tell when the rule matters and decide how to meet it. Rewrite a row that tells the agent how to do the work, adds steps for the agent to check its own work again, requires a subagent, or leans on effort boosters such as IMPORTANT, MUST, or CRITICAL. Leave a `REVIEW.md` entry as the failure mode or the accepted issue.
 - A steering file loaded into every agent's context carries navigation pointers and little else. Reroute anything longer to a doc, a standard, or a skill.
 
 ## 5. Approve and apply
@@ -60,7 +61,8 @@ Apply each approved row by its Routing:
 - **`tune description: <skill path>`.** The skill existed and did not trigger. Rewrite its description so it does, with the skill-authoring skill when the harness has one.
 - **`new skill: <kebab-name>`.** Create it with the skill-authoring skill when the harness has one. Do not invent a shape.
 - **`check: <mechanism>`.** Build the lint rule, hook, or CI job, run it, and show that it fails on the mistake the session made.
-- **`coding standard: <file>`.** Add or change the rule in the file the reviewer reads, such as `CODING_STANDARDS.md`.
+- **`coding standard: <file>`.** Add or change the rule in the file the reviewer reads, such as `CODING_STANDARDS.md`. Keep this for a rule that humans and reviewers share.
+- **`review guidance: REVIEW.md [Look for | Below the bar]`.** `REVIEW.md` is for review-time lessons. Add the lesson there. Put a project-specific failure mode a reviewer should look for under `Look for`. Put an issue the project has accepted under `Below the bar`. When the project has no `REVIEW.md`, create one at the repository root with the entry under the right heading. When one exists, add to it without removing entries.
 - **`pointer: <steering file>` or `doc: <path>`.** Add one line that points at the right file, or put the detail in a doc that an existing file points at. Look for an existing doc before writing a new one.
 - **`remove: <file>`.** Make the change the row names. Delete an instruction that changes no behavior or that cost the session something without helping. Loosen a fixed sequence of steps by rewriting it as the goal, the reason, and the completion criteria. Make a required delegation optional, so the agent delegates when it helps. Or move the instruction to the place its Routing names.
 - **`access: <what>`.** Give the agent the information it lacked, such as dev server logs written to a file or read-only access to a service. Ask before granting access to anything outside the repo.
