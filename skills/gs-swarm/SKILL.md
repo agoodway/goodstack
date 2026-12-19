@@ -15,6 +15,12 @@ task list if it has one.
 The orchestrator is you. You find candidates, start workers, keep the ledger,
 and sort the results. Workers change code. You do not.
 
+When the user hands you pull requests that already exist, such as a batch
+from an earlier swarm, and asks only to triage them, skip Frame, Readiness,
+Hunt, and Run. Treat each pull request the user names as `DONE`, read its
+description for the claimed win and numbers, and go straight to Sweep and
+Hand off.
+
 ## Refuse work that is not a swarm
 
 A swarm pays off only when the work splits into many pieces that each stand
@@ -158,8 +164,11 @@ request with three questions:
 
 Use `gs-council` when it is installed. It starts only when the user asks, so
 find its installed `SKILL.md` in the harness's installed skills, then in the
-project and user skill directories, read it, and follow it with these three
-questions as the request. Without it, use the harness's subagent tools to
+project and user skill directories, read it, and follow it to choose and
+start the reviewers, with these three questions as the request. Use only its
+review: keep the reviewers read-only, and skip its steps that fix code,
+request fresh rounds, or edit the pull request description, because a sweep
+reports changes in the `fix` bucket and makes none. Without it, use the harness's subagent tools to
 start one read-only reviewer per model family directly, in parallel, with the
 pull request's diff, its description, and the three questions. Choose the
 models in this order: the models the user names, otherwise the strongest
