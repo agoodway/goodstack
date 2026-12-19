@@ -86,6 +86,14 @@ Overview:
 
 [For each finding without an inline comment: its number and title, then its failure view and fix.]
 
+## Requested vs delivered
+
+Source: [ticket key, OpenSpec change, or PR body]
+
+| Requested | Status | Where |
+|---|---|---|
+| [item] | [delivered, missing, changed, or can't tell] | `[file:line]` |
+
 ## Tests to remove
 
 | File | Test | Category | Why |
@@ -155,7 +163,9 @@ The **failure view** is the finding's failure scenario drawn in the smallest vie
 
 Show the fix as a `suggestion` block when it replaces exactly the anchored lines, a `diff` block when it touches other lines or another file, or one sentence when it is longer than a few lines. One failure view and one fix per comment.
 
-Carry the Evidence and Merge danger sections over from the report. With no posted findings, the overview has the verdict line, the two lists when they have rows, Evidence, and Merge danger, and the review has no inline comments.
+Carry the Evidence and Merge danger sections over from the report. With no posted findings, the overview has the verdict line, Requested vs delivered when the report has it, the two lists when they have rows, Evidence, and Merge danger, and the review has no inline comments.
+
+Carry Requested vs delivered over when the report has the section with a table, with its source line, its rows, and any line under the table. Leave it out when the report omits it or gives only the one line saying no ticket or spec is linked. Its rows are not findings: they get no inline comments, and they never change the verdict.
 
 Carry the rows of Tests to remove and Comments to remove over as the report gives them, with the line under the tests table when the report has it. Open each section with one sentence saying these are suggestions that do not change the verdict. When Tests to remove has more than ten rows, put its table inside a `<details>` block whose summary gives the row count, so the overview stays short. Comments to remove keeps the report's shape: the reshape rows in view, and the delete rows inside the `<details>` block. When you drop rows from that block, lower the count in its summary to match.
 
