@@ -48,7 +48,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 - [`gs-improve-codebase-architecture`](skills/gs-improve-codebase-architecture/README.md) scans a codebase for shallow modules to deepen and writes the candidates to an HTML report with before and after diagrams. It then asks you about the one you pick, one decision at a time.
 - [`gs-codebase-design`](skills/gs-codebase-design/README.md) gives the agent a fixed vocabulary for designing deep modules. It also says how to deepen shallow modules and how to compare interface designs.
 - [`gs-sharpen`](skills/gs-sharpen/README.md) makes a task deeper, not bigger, and then rewrites your prompt.
-- [`gs-swarm`](skills/gs-swarm/README.md) hunts for many small, independent wins with one worker per candidate, and each worker proves its win and opens its own pull request. It then scores and vets the pull requests and sorts them into ship, fix, hold, and drop, without merging any.
+- [`gs-swarm`](skills/gs-swarm/README.md) runs many small, independent changes in parallel, from a hunt through the codebase or a list you give it. Each worker proves its change with a before and after result and opens its own ready pull request, and the skill merges none of them.
 
 ### Write and explain
 
