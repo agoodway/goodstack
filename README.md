@@ -2,7 +2,7 @@
 
 This repo publishes agent skills. They review and ship code, explain a codebase, test a design before you build it, and edit prose. Each skill installs on its own with the skills CLI. The source is `agoodway/goodstack`.
 
-The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Three skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Grok, Claude, and Amp tools it can ask for a second opinion. `gs-openspec-implement-tickets` names T3 Code, Amp, and Claude Code for its thread mode. `gs-council` names the T3 Code tools that can start its delegates.
+The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Four skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Grok, Claude, and Amp tools it can ask for a second opinion. `gs-openspec-implement-tickets` names T3 Code, Amp, and Claude Code for its thread mode. `gs-council` names the T3 Code tools that can start its delegates. `gs-swarm` names Amp orbs and T3 Code threads as places its workers can run.
 
 Every skill name starts with `gs-`, so a skill from this repo never overwrites a same-named skill from another source.
 
@@ -49,6 +49,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 - [`gs-improve-codebase-architecture`](skills/gs-improve-codebase-architecture/README.md) scans a codebase for shallow modules to deepen and writes the candidates to an HTML report with before and after diagrams. It then asks you about the one you pick, one decision at a time.
 - [`gs-codebase-design`](skills/gs-codebase-design/README.md) gives the agent a fixed vocabulary for designing deep modules. It also says how to deepen shallow modules and how to compare interface designs.
 - [`gs-sharpen`](skills/gs-sharpen/README.md) makes a task deeper, not bigger, and then rewrites your prompt.
+- [`gs-swarm`](skills/gs-swarm/README.md) runs many small, independent changes in parallel, from a hunt through the codebase or a list you give it. Each worker proves its change with a before and after result and opens its own ready pull request, and the skill merges none of them.
 
 ### Write and explain
 
@@ -70,7 +71,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 
 ### Who starts a skill
 
-Thirty-three skills run only when you type the command: `gs-arena`, `gs-council`, `gs-triage-prs`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-status-report`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-three say in their descriptions to run only when you ask for them.
+Thirty-four skills run only when you type the command: `gs-arena`, `gs-swarm`, `gs-council`, `gs-triage-prs`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-status-report`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-four say in their descriptions to run only when you ask for them.
 
 ## Install
 
@@ -106,7 +107,7 @@ Add `-g` to install into your user skill directory.
 
 ## Sources
 
-Fourteen skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-status-report`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-update`, and `gs-triage-prs`. The idea for `gs-triage-prs` comes from a talk by Theo Browne, and its `README.md` credits it.
+Fifteen skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-status-report`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-update`, `gs-swarm`, and `gs-triage-prs`. The ideas for `gs-swarm` and `gs-triage-prs` come from a talk by Theo Browne, and each skill's `README.md` credits it.
 
 The other twenty-five come from skills that other people published. The originals have no `gs-` prefix. Each skill's own `README.md` gives the original's path and commit, and lists every change this repo made.
 
