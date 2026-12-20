@@ -1,6 +1,6 @@
 ---
 name: gs-swarm
-description: "Run many small, independent changes in parallel, one worker per item in its own branch and worktree, whether the items come from a hunt through the codebase or from a known list, and stop when each worker has proved its change and opened a ready pull request. Use when the user says 'swarm this', asks for a swarm, wants many parallel agents to hunt for wins such as speedups, size cuts, flaky tests, dead exports, or lint debt, wants a list of independent migrations or file-level fixes done in parallel, runs /gs-swarm, or names gs-swarm. Only when the user asks for a swarm."
+description: "Run many small, independent changes in parallel, one worker per item in its own branch and worktree, whether the items come from a hunt through the codebase or from a known list, and stop when each worker has proved its change and committed it on a local branch. Use when the user says 'swarm this', asks for a swarm, wants many parallel agents to hunt for wins such as speedups, size cuts, flaky tests, dead exports, or lint debt, wants a list of independent migrations or file-level fixes done in parallel, runs /gs-swarm, or names gs-swarm. Only when the user asks for a swarm."
 disable-model-invocation: true
 ---
 
@@ -8,9 +8,9 @@ disable-model-invocation: true
 
 Run many small changes that do not depend on each other, all at once. The
 items come from a hunt through the codebase or from a list the user gives.
-Start one worker per item, let each worker prove its own change and open its
-own pull request, and stop there. Track the phases (Frame, Readiness, Queue,
-Run, Hand off) in the harness's task list if it has one.
+Start one worker per item, let each worker prove its own change and commit
+it on its own local branch, and stop there. Track the phases (Frame,
+Readiness, Queue, Run, Hand off) in the harness's task list if it has one.
 
 The orchestrator is you. You find or queue the items, start workers, keep the
 ledger, and report the results. Workers change code. You do not.
@@ -122,58 +122,64 @@ Give each worker this brief, filled in:
   same way, and keep both results: two numbers for a metric, or the failing
   output or count and then the clean run for a deterministic check.
 - Keep the change as small as the item allows. Add no unrelated cleanup.
-- Commit, push the branch, and open a pull request against the default branch
-  that is ready to merge, not a draft. Its description states the change, the
-  before and after proof, the checks that ran, and what could break. Pass the
-  description to `gh` from a file outside the repository. When the harness
-  has no way to open a pull request, push the branch and report its name.
-- Never merge, never close another pull request, and never push to the
-  default branch.
-- End with one status line: `DONE` with the pull request URL or branch and
-  the proof, `NO WIN` with what it tried and the results, or `BLOCKED` with
-  what stopped it.
+- Commit the change locally on its own branch. Do not push the branch, and
+  do not open a pull request.
+- Never merge, and never push.
+- End with one status line: `DONE` with the branch name, the commit SHA, the
+  worktree path, and the proof, `NO WIN` with what it tried and the results,
+  or `BLOCKED` with what stopped it.
 
 ## Keep the ledger
 
 Keep a ledger file outside the repository, such as in the system temp
 directory, and write it yourself. Workers never write it. Give each item one
-row: the item, the worker, its branch and worktree, its ports, its status,
-the pull request URL or branch, and the before and after proof.
+row: the item, the worker, its branch, commit SHA, and worktree, its ports,
+its status, and the before and after proof.
 
 - Drain results as they arrive. Update the row, then start the next item, so
   the machine stays busy.
 - Check on a worker that goes quiet for longer than a build and a proof run
   should take. Read its output and its branch before you decide it is stuck.
 - When a worker fails or reports `BLOCKED`, look at its branch for commits it
-  already pushed. Retry it once, from that work when it is sound, with what
+  already made. Retry it once, from that work when it is sound, with what
   went wrong added to the brief. After a second failure, mark it `BLOCKED`
   and move on.
-- When two pull requests edit the same lines or the same behavior, mark both
-  in the ledger as overlapping, and say which one to merge first.
-- Remove each worktree once its worker has pushed and reported.
+- When two branches edit the same lines or the same behavior, mark both in
+  the ledger as overlapping, and say which one to merge first.
+- Keep each worktree until the user chooses what to do with that branch.
+  The `DONE` report names the worktree path so the user can inspect the
+  change there.
 
 ## Hand off
 
 When the stop condition holds and the last worker has reported, return one
-table of the `DONE` pull requests, in the order you would merge them:
+table of the `DONE` branches, in the order you would merge them:
 
-| Pull request | Item | Proof before | Proof after | Checks | Overlaps |
-| --- | --- | --- | --- | --- | --- |
+| Branch | Commit | Worktree | Item | Proof before | Proof after | Checks | Overlaps |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 Below it, list the `NO WIN` and `BLOCKED` items in one line each, with the
 reason.
 
-To vet the batch and sort it for merging, point the user to `gs-triage-prs`
-when it is installed, and give them the list of pull requests to pass it.
-Without it, tell the user that each pull request still needs a review before
-it merges, ideally by a model from another family.
+Then offer these next steps, and wait for the user to choose:
+
+- Merge the selected worker branches locally into an integration branch.
+  Create that branch from the default branch when it does not exist, or
+  update it when the user names an existing one. After the merges, re-run
+  the repository's verification checks and report the result.
+- Push the selected branches and open pull requests only when the user
+  explicitly asks. Pass each pull request description to `gh` from a file
+  outside the repository. If they later want to triage that batch of pull
+  requests, point them to `gs-triage-prs` when it is installed.
+- Leave the branches and worktrees as they are, or clean up the ones the
+  user no longer wants. Ask before you delete any unmerged work.
 
 Remind the user that a swarm lands many changes at once, so the changes
 should go out behind a safety net: feature flags, a gradual rollout, or a
 nightly or canary channel first.
 
-Merge, close, or delete nothing, including pull requests, branches, and
-worktrees with unpushed work, until the user names which ones to act on.
+Merge, push, close, or delete nothing, including branches and worktrees,
+until the user names which ones to act on.
 
 Then offer one optional next step: a fresh pass led by a different model
 family, which finds what this family missed.
