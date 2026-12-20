@@ -4,7 +4,7 @@ This skill triages a batch of open pull requests. It snapshots each one, finds t
 
 ## Use cases
 
-- A swarm, a set of cloud agents, or Amp orbs opened a stack of pull requests, and you want to know which to merge before you read them all.
+- A parallel run opened a stack of pull requests, including ones opened when you asked `gs-swarm` to push and open them, and you want to know which to merge before you read them all.
 - Dependabot or a team's review queue has piled up, and you want the safe merges split from the ones that need a fix or a decision.
 - Several pull requests touch the same code, and you want to know which to keep and the order to merge them in.
 
