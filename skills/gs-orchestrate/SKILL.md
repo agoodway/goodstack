@@ -1,0 +1,272 @@
+---
+name: gs-orchestrate
+description: "Keep one long-lived session coordinating many jobs across subagents, Amp orbs, T3 Code threads, cloud agents, or other machines: a Markdown ledger on disk, self-contained worker briefs with terse reports, a loop that reconciles every open job against live branches, pull requests, and threads, recovery after compaction or a restart, and a handoff to a fresh session, with every cleanup asked first. Use when the user asks to orchestrate, run this session as the orchestrator or coordinator, keep track of many agents or threads, dispatch and monitor work across workers, pick up an orchestration after compaction, hand the orchestration to a new session, or names gs-orchestrate. Only when the user asks for it."
+disable-model-invocation: true
+---
+
+# Orchestrate
+
+Run this session as the coordinator for many jobs over hours. The session
+dispatches jobs to workers, tracks them in a ledger on disk, checks every
+result against live state, and reports to the user. Workers change code. The
+coordinating session does not edit application code, and it keeps long logs
+and full diffs out of its own context.
+
+This skill keeps the session in order. It does not plan or break down the
+goal. When a job needs a plan or a specialized run, hand it to the skill that
+owns that work (see **Hand jobs to other skills**). Track the steps below in
+the harness's task list if it has one.
+
+## Open the ledger
+
+The ledger is one plain Markdown file. It outlives the context window, so the
+session can always rebuild its state from it. Only the coordinating session
+writes the ledger. Workers never write it.
+
+1. If the user names a path, use it.
+2. Otherwise, inside a Git repository, check that the ledger would be
+   ignored before you write it:
+   `git check-ignore -q .scratch/orchestrate/ledger.md`. When that succeeds,
+   create `.scratch/orchestrate/` and use
+   `.scratch/orchestrate/<YYYY-MM-DD>-<short-goal>.md`.
+3. When the check fails, do not edit `.gitignore` yourself. Write the ledger
+   to the system temp directory, such as
+   `${TMPDIR:-/tmp}/gs-orchestrate/<repo>-<YYYY-MM-DD>-<short-goal>.md`. Tell
+   the user that adding `.scratch/` to `.gitignore`, or running `gs-scratch`
+   bootstrap when it is installed, would keep later ledgers in the repository.
+4. Outside a repository, use the temp directory path.
+
+Tell the user the exact, absolute ledger path, and repeat it in every handoff.
+Never stage or commit the ledger.
+
+When a ledger already exists for this goal, resume from it as in **Recover
+after compaction or a restart**.
+
+Start the ledger with this shape:
+
+```markdown
+# Orchestration: <goal in a few words>
+
+Ledger: <absolute path>
+Started: <ISO time> | Repository: <owner/repo or path> | Default branch: <branch>
+
+## Goal and stop condition
+
+- Goal: <one sentence>
+- Stop when: <the condition that ends the session>
+
+## Jobs
+
+| Job | Worker ID | Host and harness | Branch | Worktree | Pull request | Status | Last verified |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Decisions and standing instructions
+
+- <ISO time> <what the user decided or asked to always or never do>
+
+## Next steps
+
+1. <the next action>
+```
+
+A worker ID is whatever lets you find the worker again: a subagent ID, a
+thread URL, an orb ID, a cloud agent run URL, or a machine name with a tmux
+session. A job's status is one of `queued`, `running`, `reported`, `done`,
+`blocked`, `needs input`, `stalled`, or `cleaned`. `reported` means the worker
+says it finished and you have not checked yet. `done` means you checked.
+
+## Frame the session
+
+Write the goal and the stop condition in the ledger and show them to the
+user. A stop condition is the end of a list of jobs, a number of merged-ready
+pull requests, a time box, or a budget. If the request leaves either open,
+choose a reasonable value, say what you chose, and continue.
+
+Record every standing instruction the user gives in the decisions log with a
+timestamp as soon as they give it, such as "never touch the billing module" or
+"use Opus for workers". Reread the log before you dispatch each job.
+
+Find the default branch with `git symbolic-ref --short
+refs/remotes/origin/HEAD`, then `git remote show origin`, then `main`, and
+record it in the ledger header.
+
+## Hand jobs to other skills
+
+Give a job to the skill that owns that kind of work when it is installed, and
+follow that skill's rules instead of these for the job's inner steps. The
+ledger gets one row per job and links to any ledger or report that skill
+keeps.
+
+**Settle and clean up only when asked** still binds every delegated run and
+every worker it starts, even where that skill's own rules say to merge,
+close, delete, or remove something. Tell the run to list those items in its
+report and leave them in place. The one exception is a scratch worktree the
+run created for its own readiness check, which holds no commits.
+
+- Many small, independent changes that each prove themselves: `gs-swarm`.
+- A batch of open pull requests to sort for merging: `gs-triage-prs`.
+- A production review of one change: `gs-review`.
+- A cross-model review or a second opinion: `gs-council`.
+- OpenSpec tickets: `gs-openspec-implement-tickets`.
+- A status summary for the user: `gs-status-report`.
+
+These skills start only when the user asks for them, so do not start them
+yourself. Find each skill's installed `SKILL.md` in the harness's installed
+skills, then in the project and user skill directories, and read it instead of
+starting it. Run it in a worker when it can run alone, and name the skill in
+the worker's brief. When a skill is not installed, treat the job as an
+ordinary worker job.
+
+## Brief each worker
+
+Start each worker with the harness's subagent tools. A worker can be a
+subagent, a worktree subagent, an Amp orb, a T3 Code thread, a cloud agent, or
+a session on another machine, whichever the harness reaches. Use the models
+the user names for workers, otherwise the strongest the harness reaches,
+otherwise the session's model.
+
+Give every worker its own branch and its own worktree or machine. Never let
+two workers share a working tree.
+
+A worker has not seen this session, so each brief stands alone:
+
+- The goal of the job in one sentence, and why it matters.
+- Its scope: the files, modules, or pull requests it may touch, and what it
+  must leave alone, including the standing instructions that apply.
+- The base branch, the branch to push, and whether to open a pull request.
+  Tell it to pass a pull request body to `gh` from a file outside the
+  repository.
+- The checks that prove the job is done.
+- That it must never merge, close, or delete anything, and never push to the
+  default branch.
+- The report contract below, and where to send the report when the harness
+  does not return it automatically, such as this thread's ID.
+
+Every worker ends with a report of at most six lines. The first line is one
+status: `DONE`, `BLOCKED`, or `NEEDS INPUT`. The other lines give links and
+numbers only: the branch, the head commit SHA, the pull request URL, the checks
+it ran with pass and fail counts, the artifact paths, and what it could not
+verify. A `BLOCKED` or `NEEDS INPUT` line names the one thing in the way. No
+worker pastes logs or diffs into its report. It names the file or the link
+that holds them.
+
+Add each job to the ledger as `running` with its worker ID before you
+continue.
+
+## Monitor and reconcile
+
+Drain results as they arrive. For each report, update the job's row to
+`reported`, `blocked`, or `needs input` right away, then verify it as in
+**Verify before you mark a job done**. Bring each `needs input` question to the
+user, and record the answer in the decisions log before you send it back.
+
+Workers finish without reporting, stop partway, or lose their reply. So
+reconcile every open job against live state:
+
+- after each batch of results you drain,
+- before every report to the user,
+- before a handoff,
+- right after compaction or a restart,
+- and when a job stays quiet longer than its work should take.
+
+To reconcile a job, check what actually exists, with short commands:
+
+- The branch: `git ls-remote origin <branch>` for the head SHA, and
+  `git log --oneline <default>..origin/<branch>` for its commits.
+- The pull request: `gh pr view <number> --json
+  state,headRefOid,isDraft,mergeable,statusCheckRollup` or the host's
+  equivalent.
+- The worker: its status in the harness's subagent, thread, orb, or cloud
+  agent tools, or its tmux session or process on another machine.
+
+Update the job's status and set its `Last verified` time. A job whose branch
+moved or whose pull request opened without a report becomes `reported`. A job
+with no new commit and no worker activity for twice its expected time becomes
+`stalled`. Read its latest output and branch before you decide what to do,
+then retry it once with what went wrong added to the brief, or ask the user.
+
+Prefer the harness's event subscriptions or wait tools to polling. When it can
+schedule a later check, schedule the next reconcile instead of sleeping in a
+loop.
+
+## Verify before you mark a job done
+
+A worker's word is a claim. Mark a job `done` only after you see, in live
+state, each deliverable its brief asked for. Check only what the brief asked
+for, and never ask a worker for a commit or pull request its brief did not
+call for.
+
+- When the brief asked for a push, the commit SHA the worker reported is the
+  head of the remote branch.
+- When the brief asked for a pull request, it exists, is open or in the state
+  the brief asked for, and its head SHA matches that commit.
+- The checks the brief named have passed on that commit, or the worker's
+  report links to where they ran.
+- Every artifact or report the worker named exists at its path or link, such
+  as a review, a triage table, or another skill's ledger.
+
+When any of these fails, keep the job `reported`, write down what is missing,
+and ask the worker to fix it or tell the user.
+
+## Settle and clean up only when asked
+
+Never merge or close a pull request, delete a branch, remove a worktree,
+archive an orb, or stop or close a thread or agent on your own, even after you
+verify the work is pushed.
+
+When jobs are `done`, list what is ready to settle in one table, and ask the
+user which items to act on and how:
+
+| Job | Pull request | Branch | Worktree | Worker | Ready to |
+| --- | --- | --- | --- | --- | --- |
+
+To decide which pull requests to merge and in what order, point the user to
+`gs-triage-prs` when it is installed. Act only on the items the user names,
+only with the action they name. Record the approval in the decisions log, and
+mark each item `cleaned` when it is done.
+
+## Keep the context lean
+
+The coordinating session's context has to last for hours. Keep it for
+decisions and state.
+
+- Read summaries: `git diff --stat`, `gh pr checks`, and the last lines of a
+  log with `tail -n 40`. Do not read full diffs or full logs.
+- When a question needs a long read, hand it to a worker or subagent with the
+  exact question, and ask for the answer with file paths and line numbers.
+- Write state to the ledger as soon as it changes, and keep links in the
+  ledger instead of pasted text.
+
+When the harness has no subagent tools, run jobs one at a time in this
+session. Tell the user that jobs will not run in parallel. Send each job's long
+output to a file and read only its summary.
+
+## Recover after compaction or a restart
+
+Right after compaction, a restart, or a new session resuming this work, take
+no other action until these steps are done:
+
+1. Read the ledger. If you lost its path, look in `.scratch/orchestrate/` and
+   in `${TMPDIR:-/tmp}/gs-orchestrate/`, and ask the user when more than one
+   ledger could match.
+2. Reread the goal, the stop condition, and the decisions log.
+3. Reconcile every job that is not `done` or `cleaned` against live state.
+4. Tell the user in a few lines what changed since the ledger's last update,
+   then continue from the ledger's next steps.
+
+## Hand off to a fresh session
+
+Rotate to a fresh session when the context runs long, when the user asks, or
+when the session must end before the stop condition holds.
+
+1. Reconcile every open job.
+2. Rewrite the ledger's next steps so a new session could act on the first one
+   without reading this conversation.
+3. Give the user a status summary. When `gs-status-report` is installed, read
+   its `SKILL.md` and follow it. Without it, write a short text diagram of the
+   jobs and their states, then what remains and what is blocked.
+4. Give the user a handoff note to start the next session with. It names the
+   skill, the absolute ledger path, the open jobs with their worker IDs, the
+   standing decisions that still apply, and the next step. For example: "Use
+   `gs-orchestrate` and resume from `<ledger path>`. Open jobs: <job> on
+   <worker ID>. Next: <step>."
