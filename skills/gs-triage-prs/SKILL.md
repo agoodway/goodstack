@@ -1,6 +1,6 @@
 ---
 name: gs-triage-prs
-description: "Triage a batch of open pull requests: snapshot each one, find overlaps and a merge order, score value and shipping risk, have other model families vet each one read-only, and sort them into ship, fix, hold, and drop without merging anything. Use when the user asks to triage PRs, vet or sort a batch of pull requests, work through the PR queue, decide which agent, swarm, or Dependabot pull requests to merge, or names gs-triage-prs. Only when the user asks for it."
+description: "Triage a batch of open pull requests: snapshot each one, find overlaps and a merge order, score value and shipping risk, have other model families vet each one read-only, and sort them into ship, fix, hold, and drop without merging anything. Use when the user asks to triage PRs, vet or sort a batch of pull requests, work through the PR queue, decide which pull requests to merge from agents, Dependabot, or another parallel run, including ones opened when they asked gs-swarm to push and open them, or names gs-triage-prs. Only when the user asks for it."
 disable-model-invocation: true
 ---
 
@@ -8,8 +8,9 @@ disable-model-invocation: true
 
 Sort a batch of open pull requests so the user knows which to merge now,
 which need a small fix, which need a decision, and which to close. The batch
-can come from anywhere: a `gs-swarm` run, cloud agents, Amp orbs, Dependabot,
-or a team's review queue.
+can come from anywhere: any parallel run that opened pull requests,
+including ones opened when the user asked `gs-swarm` to push and open them,
+cloud agents, Amp orbs, Dependabot, or a team's review queue.
 
 This skill reads and reports. Do not merge, close, approve, comment on,
 label, edit, rebase, or delete any pull request or branch, and do not push,
@@ -148,10 +149,10 @@ Below the table, give:
 - which model families vetted the batch, or that only one was reachable
 - any pull request whose head moved during the triage
 
-When the batch is large, such as a swarm run or a long agent queue, remind
-the user that many changes landing together need a safety net: merge in small
-groups, and ship behind feature flags, a gradual rollout, or a nightly or
-canary channel first.
+When the batch is large, such as a long agent queue or a stack of pull
+requests from a parallel run, remind the user that many changes landing
+together need a safety net: merge in small groups, and ship behind feature
+flags, a gradual rollout, or a nightly or canary channel first.
 
 Then stop. Merge, close, edit, or delete nothing until the user says which
 pull requests to act on.
