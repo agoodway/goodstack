@@ -97,6 +97,12 @@ follow that skill's rules instead of these for the job's inner steps. The
 ledger gets one row per job and links to any ledger or report that skill
 keeps.
 
+**Settle and clean up only when asked** still binds every delegated run and
+every worker it starts, even where that skill's own rules say to merge,
+close, delete, or remove something. Tell the run to list those items in its
+report and leave them in place. The one exception is a scratch worktree the
+run created for its own readiness check, which holds no commits.
+
 - Many small, independent changes that each prove themselves: `gs-swarm`.
 - A batch of open pull requests to sort for merging: `gs-triage-prs`.
 - A production review of one change: `gs-review`.
@@ -185,15 +191,19 @@ loop.
 
 ## Verify before you mark a job done
 
-A worker's word is a claim. Mark a job `done` only after you see each of
-these in live state:
+A worker's word is a claim. Mark a job `done` only after you see, in live
+state, each deliverable its brief asked for. Check only what the brief asked
+for, and never ask a worker for a commit or pull request its brief did not
+call for.
 
-- The commit SHA the worker reported is the head of the remote branch.
-- The pull request exists, is open or in the state the brief asked for, and
-  its head SHA matches that commit.
+- When the brief asked for a push, the commit SHA the worker reported is the
+  head of the remote branch.
+- When the brief asked for a pull request, it exists, is open or in the state
+  the brief asked for, and its head SHA matches that commit.
 - The checks the brief named have passed on that commit, or the worker's
   report links to where they ran.
-- Every artifact the worker reported exists at its path or link.
+- Every artifact or report the worker named exists at its path or link, such
+  as a review, a triage table, or another skill's ledger.
 
 When any of these fails, keep the job `reported`, write down what is missing,
 and ask the worker to fix it or tell the user.
