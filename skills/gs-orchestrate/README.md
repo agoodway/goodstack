@@ -5,8 +5,8 @@ This skill keeps one long-lived session coordinating many jobs, whether they run
 ## Use cases
 
 - You keep one thread open for hours that sends mixed jobs to subagents, orbs, and threads, and you want none of their results missed.
-- The coordinating session compacted or restarted, and you want it to rebuild its state from disk and check what the workers did meanwhile.
-- The coordinating session's context is running long, and you want to move the work to a fresh session without losing jobs or decisions.
+- You have an implementation plan split into waves, and you want each wave run in parallel and built on the one before it.
+- The coordinating session compacted, restarted, or ran long, and you want it to rebuild its state from the ledger, or move to a fresh session, without losing jobs or decisions.
 
 ## Install
 
@@ -44,6 +44,8 @@ Ask the session to orchestrate, or call the skill directly.
 ```
 
 Name the goal and when to stop, such as "orchestrate these six tickets until each has a ready pull request". To pick up after compaction or in a new session, name the ledger, such as "use gs-orchestrate and resume from .scratch/orchestrate/2026-12-20-billing.md".
+
+To run an implementation plan that splits the work into waves, give the skill the plan. It asks once for approval to use an integration branch, such as `orchestrate/<goal>`. Each wave starts from that branch and runs its jobs in parallel. When every job in a wave is verified done, the skill merges their branches into it, runs the checks, pushes it, and starts the next wave. A worker resolves any conflict or failing check, since the coordinating session writes no code. The skill never merges the integration branch into the default branch.
 
 The skill keeps its ledger where it outlives the session's machine. In Amp, that is an artifact, since an idle orb can be deleted along with its ignored and temp files. Elsewhere, it writes to a folder the harness restores after a restart, then to `.scratch/orchestrate/` when Git already ignores that path, and to the system temp directory otherwise. It tells you the exact location. It never edits `.gitignore` and never commits the ledger.
 

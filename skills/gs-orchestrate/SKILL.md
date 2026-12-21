@@ -1,6 +1,6 @@
 ---
 name: gs-orchestrate
-description: "Keep one long-lived session coordinating many jobs across subagents, Amp orbs, T3 Code threads, cloud agents, or other machines: a Markdown ledger on disk, self-contained worker briefs with terse reports, a loop that reconciles every open job against live branches, pull requests, and threads, recovery after compaction or a restart, and a handoff to a fresh session, with every cleanup asked first. Use when the user asks to orchestrate, run this session as the orchestrator or coordinator, keep track of many agents or threads, dispatch and monitor work across workers, pick up an orchestration after compaction, hand the orchestration to a new session, or names gs-orchestrate. Only when the user asks for it."
+description: "Keep one long-lived session coordinating many jobs across subagents, Amp orbs, T3 Code threads, cloud agents, or other machines: a Markdown ledger on disk, self-contained worker briefs with terse reports, a loop that reconciles every open job against live branches, pull requests, and threads, a plan's waves run through an integration branch, recovery after compaction or a restart, and a handoff to a fresh session, with every cleanup asked first. Use when the user asks to orchestrate, run this session as the orchestrator or coordinator, keep track of many agents or threads, dispatch and monitor work across workers, run an implementation plan's waves or phases in parallel, pick up an orchestration after compaction, hand the orchestration to a new session, or names gs-orchestrate. Only when the user asks for it."
 disable-model-invocation: true
 ---
 
@@ -60,6 +60,7 @@ Start the ledger with this shape:
 
 Ledger: <absolute path or document link>
 Started: <ISO time> | Repository: <owner/repo or path> | Default branch: <branch>
+Integration branch: <branch and head SHA, or none> | Current wave: <number, or none>
 
 ## Goal and stop condition
 
@@ -68,8 +69,8 @@ Started: <ISO time> | Repository: <owner/repo or path> | Default branch: <branch
 
 ## Jobs
 
-| Job | Worker ID | Host and harness | Branch | Worktree | Pull request | Status | Last verified |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| Job | Wave | Depends on | Worker ID | Host and harness | Branch | Worktree | Pull request | Status | Last verified |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Decisions and standing instructions
 
@@ -92,6 +93,13 @@ Write the goal and the stop condition in the ledger and show them to the
 user. A stop condition is the end of a list of jobs, a number of merged-ready
 pull requests, a time box, or a budget. If the request leaves either open,
 choose a reasonable value, say what you chose, and continue.
+
+When the user gives a plan that splits the work into waves or phases, copy
+each job into the ledger with its wave and the jobs it depends on, in the
+plan's order. Then ask once for approval to run the waves through an
+integration branch, as in **Run the plan in waves**, and record the answer as
+a standing decision. Without that approval, stop after each wave and ask how
+to combine its branches.
 
 Record every standing instruction the user gives in the decisions log with a
 timestamp as soon as they give it, such as "never touch the billing module" or
@@ -144,12 +152,13 @@ A worker has not seen this session, so each brief stands alone:
 - The goal of the job in one sentence, and why it matters.
 - Its scope: the files, modules, or pull requests it may touch, and what it
   must leave alone, including the standing instructions that apply.
-- The base branch, the branch to push, and whether to open a pull request.
+- The base branch, which is the integration branch in a wave plan, the branch
+  to push, and whether to open a pull request.
   Tell it to pass a pull request body to `gh` from a file outside the
   repository.
 - The checks that prove the job is done.
 - That it must never merge, close, or delete anything, and never push to the
-  default branch.
+  default branch or the integration branch.
 - The report contract below, and where to send the report when the harness
   does not return it automatically, such as this thread's ID.
 
@@ -219,11 +228,42 @@ call for.
 When any of these fails, keep the job `reported`, write down what is missing,
 and ask the worker to fix it or tell the user.
 
+## Run the plan in waves
+
+When the plan has waves and the user approved an integration branch, each
+wave builds on the one before it:
+
+1. Create the integration branch, such as `orchestrate/<short-goal>`, from the
+   default branch, unless the user names one. Never use the default branch.
+2. Push the integration branch, and record its head SHA in the ledger. A
+   worker on another machine starts from the remote, so it sees only what you
+   pushed.
+3. Start each job in the current wave whose dependencies are all `done`, from
+   the integration branch's head. Leave every other job `queued`. Never start
+   a job whose dependency is only `reported`.
+4. When every job in the wave is `done`, fetch the job branches, then merge
+   each one into the integration branch with `git merge --no-ff`, in the
+   plan's order. Run the repository's checks on the result, and read only
+   their summary.
+5. When a merge conflicts, run `git merge --abort`. When a check fails, leave
+   the merges in place. Either way, you write no code yourself. Start a fix job
+   in the same wave, based on the integration branch, with the conflict or the
+   failing check in its brief, and merge its branch when it is `done`.
+6. When the checks pass, push the integration branch, record the wave as
+   finished with the new head SHA, and start the next wave.
+
+After the last wave, the integration branch holds the whole plan. Report it
+with its checks, and offer it to settle as in **Settle and clean up only when
+asked**.
+
 ## Settle and clean up only when asked
 
 Never merge or close a pull request, delete a branch, remove a worktree,
 archive an orb, or stop or close a thread or agent on your own, even after you
-verify the work is pushed.
+verify the work is pushed. The one exception is a wave plan's integration
+branch, after the user approved it: merge `done` job branches into it and push
+it, as in **Run the plan in waves**. Never merge it into the default branch,
+and never delete the job branches after merging them.
 
 When jobs are `done`, list what is ready to settle in one table, and ask the
 user which items to act on and how:
@@ -262,7 +302,9 @@ no other action until these steps are done:
    `.scratch/orchestrate/`, and in `${TMPDIR:-/tmp}/gs-orchestrate/`. Ask the
    user when more than one ledger could match.
 2. Reread the goal, the stop condition, and the decisions log.
-3. Reconcile every job that is not `done` or `cleaned` against live state.
+3. Reconcile every job that is not `done` or `cleaned` against live state. In
+   a wave plan, also check that the remote integration branch's head matches
+   the ledger, and finish or abort any merge left in progress.
 4. Tell the user in a few lines what changed since the ledger's last update,
    then continue from the ledger's next steps.
 
