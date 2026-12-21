@@ -145,7 +145,14 @@ the user names for workers, otherwise the strongest the harness reaches,
 otherwise the session's model.
 
 Give every worker its own branch and its own worktree or machine. Never let
-two workers share a working tree.
+two workers share a working tree. Some subagent tools, such as Amp's, run in
+the coordinator's own checkout. Use those only for read-only jobs, or for one
+writer at a time. Give jobs that change code in parallel their own checkout: a
+separate thread on its own machine, such as an Amp orb, or a worktree.
+
+A worker on another machine starts from the remote and sees none of the
+coordinator's local commits or branches. Push its base branch first, or name a
+base that already exists on the remote.
 
 A worker has not seen this session, so each brief stands alone:
 
