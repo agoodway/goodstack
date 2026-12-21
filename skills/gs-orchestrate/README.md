@@ -45,7 +45,7 @@ Ask the session to orchestrate, or call the skill directly.
 
 Name the goal and when to stop, such as "orchestrate these six tickets until each has a ready pull request". To pick up after compaction or in a new session, name the ledger, such as "use gs-orchestrate and resume from .scratch/orchestrate/2026-12-20-billing.md".
 
-The skill writes its ledger to `.scratch/orchestrate/` when Git already ignores that path, and to the system temp directory otherwise. It tells you the exact path. It never edits `.gitignore` and never commits the ledger.
+The skill keeps its ledger where it outlives the session's machine. In Amp, that is an artifact, since an idle orb can be deleted along with its ignored and temp files. Elsewhere, it writes to a folder the harness restores after a restart, then to `.scratch/orchestrate/` when Git already ignores that path, and to the system temp directory otherwise. It tells you the exact location. It never edits `.gitignore` and never commits the ledger.
 
 The skill only keeps the session in order. It hands a job to `gs-swarm`, `gs-triage-prs`, `gs-review`, `gs-council`, or `gs-openspec-implement-tickets` when that skill is installed, and uses `gs-status-report` for status summaries. It runs in Claude Code, Codex, Cursor, Amp, T3 Code, and other harnesses with subagent tools. Without subagent tools, it runs jobs one at a time and says so.
 

@@ -23,6 +23,16 @@ The ledger is one plain Markdown file. It outlives the context window, so the
 session can always rebuild its state from it. Only the coordinating session
 writes the ledger. Workers never write it.
 
+The session's machine may not last as long as the session. Amp, for one, can
+delete an idle orb and restore only the thread's Git changes and
+`.amp/in/orb-backup/` on the next message, so a gitignored or temp file is
+gone. When the harness offers a document that outlives the machine, such as an
+Amp artifact, keep the ledger there and keep a local copy for shell tools.
+People can edit such a document, so read it before each update and pass the
+revision you read, so that you never overwrite the user's edits. Otherwise,
+when the harness names a folder it restores after a restart, write the ledger
+there. Only when it offers neither, pick the path this way:
+
 1. If the user names a path, use it.
 2. Otherwise, inside a Git repository, check that the ledger would be
    ignored before you write it:
@@ -36,7 +46,8 @@ writes the ledger. Workers never write it.
    bootstrap when it is installed, would keep later ledgers in the repository.
 4. Outside a repository, use the temp directory path.
 
-Tell the user the exact, absolute ledger path, and repeat it in every handoff.
+Tell the user the exact ledger location, an absolute path or the document's
+link, and repeat it in every handoff.
 Never stage or commit the ledger.
 
 When a ledger already exists for this goal, resume from it as in **Recover
@@ -47,7 +58,7 @@ Start the ledger with this shape:
 ```markdown
 # Orchestration: <goal in a few words>
 
-Ledger: <absolute path>
+Ledger: <absolute path or document link>
 Started: <ISO time> | Repository: <owner/repo or path> | Default branch: <branch>
 
 ## Goal and stop condition
@@ -246,9 +257,10 @@ output to a file and read only its summary.
 Right after compaction, a restart, or a new session resuming this work, take
 no other action until these steps are done:
 
-1. Read the ledger. If you lost its path, look in `.scratch/orchestrate/` and
-   in `${TMPDIR:-/tmp}/gs-orchestrate/`, and ask the user when more than one
-   ledger could match.
+1. Read the ledger. If you lost its location, look in the harness's durable
+   documents, in the folder it restores after a restart, in
+   `.scratch/orchestrate/`, and in `${TMPDIR:-/tmp}/gs-orchestrate/`. Ask the
+   user when more than one ledger could match.
 2. Reread the goal, the stop condition, and the decisions log.
 3. Reconcile every job that is not `done` or `cleaned` against live state.
 4. Tell the user in a few lines what changed since the ledger's last update,
@@ -266,7 +278,11 @@ when the session must end before the stop condition holds.
    its `SKILL.md` and follow it. Without it, write a short text diagram of the
    jobs and their states, then what remains and what is blocked.
 4. Give the user a handoff note to start the next session with. It names the
-   skill, the absolute ledger path, the open jobs with their worker IDs, the
+   skill, the ledger location, the open jobs with their worker IDs, the
    standing decisions that still apply, and the next step. For example: "Use
-   `gs-orchestrate` and resume from `<ledger path>`. Open jobs: <job> on
+   `gs-orchestrate` and resume from `<ledger location>`. Open jobs: <job> on
    <worker ID>. Next: <step>."
+5. Workers still send reports to this session. Once the new session exists,
+   send each open worker its ID as the new reply address, and record the
+   change in the ledger. The new session reconciles any worker that could not
+   be reached from live state.
