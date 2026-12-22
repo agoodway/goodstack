@@ -6,6 +6,8 @@ It does not commit unless you pass `--commit`. Without the flag, a dirty tree st
 
 When a project verification skill left a run in `.verify/<app>/<run-id>/` for the branch's current code, the Evidence section uses it. It names the features the run drove and what passed, inlines short text proof, and attaches the screenshots with `gh --attach`, which uploads them into the description. With a `gh` that has no `--attach`, the skill lists the screenshots by path and tells you which ones to drag in. It ignores runs for other commits and runs built from a dirty working tree, and it never commits the evidence.
 
+When you ask, or when `.goodstack.toml` sets `artifacts = true` under `[pull-request]`, the skill also publishes the full Evidence, screenshots included, as a `verification-report` artifact on the pull request. GitHub pull request artifacts are a GitHub.com public preview that each reviewer turns on under Feature preview, so the description keeps a short Evidence summary for reviewers without it. The artifact is tied to the commit its evidence describes, and a rerun updates it in place. Publishing uses the `gh pr-artifact` extension, which the skill asks before installing, and follows the artifact rules in [`gs-pr-comment`](../gs-pr-comment/README.md) when that skill is installed. When the artifact cannot be published, the description keeps the full Evidence.
+
 ## Use cases
 
 - Your branch is committed and you want a draft pull request whose description a reviewer can follow without reading the diff first.

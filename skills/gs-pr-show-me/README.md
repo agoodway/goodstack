@@ -2,6 +2,8 @@
 
 This skill explains what a pull request changes, in plain language with small pictures. It reads the pull request and its diff, then prints what changed, how it works, where to look first, what could break, and what evidence the pull request carries. It posts nothing and changes nothing.
 
+When the pull request carries GitHub pull request artifacts, a GitHub.com public preview, and the `gh pr-artifact` extension is installed, the skill reads them too. Evidence names each artifact, what it says was checked, and the commit it describes, and it marks one tied to an older commit than the pull request's head. The skill does not install the extension, and it never publishes, edits, or deletes an artifact.
+
 This skill is original to this repo. It uses two other skills from this repo:
 
 - [`gs-pull-request`](../gs-pull-request/README.md) supplies the shape of the explanation. `gs-pull-request` writes that shape for the author. This skill fills it in from the reviewer's side, and adds a list of where to look first.

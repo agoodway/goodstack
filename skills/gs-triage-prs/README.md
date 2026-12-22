@@ -2,6 +2,8 @@
 
 This skill triages a batch of open pull requests. It snapshots each one, finds the ones that overlap and the order to merge them in, and scores value and shipping risk on separate scales. Models from other families vet each pull request read-only, and the skill sorts the batch into ship, fix, hold, and drop. It merges, closes, edits, and deletes nothing.
 
+When a pull request carries GitHub pull request artifacts, a GitHub.com public preview, and the `gh pr-artifact` extension is installed, the snapshot reads them as the author's evidence. A row's note says when an artifact is tied to an older commit than the snapshotted head, and such an artifact does not count as proof for the current diff. The skill does not install the extension, and it never publishes, edits, or deletes an artifact.
+
 ## Use cases
 
 - A parallel run opened a stack of pull requests, including ones opened when you asked `gs-swarm` to push and open them, and you want to know which to merge before you read them all.

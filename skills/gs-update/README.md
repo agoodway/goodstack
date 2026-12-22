@@ -72,6 +72,7 @@ variants = 3
 
 [pull-request]
 draft = true
+artifacts = false
 ```
 
 | Key | What it sets |
@@ -83,5 +84,6 @@ draft = true
 | `openspec-implement-tickets.parallel` | The default for `--parallel` in thread mode. |
 | `prototype.variants` | How many UI variants a prototype builds, from 2 to 5. |
 | `pull-request.draft` | `false` opens ready pull requests instead of drafts. |
+| `pull-request.artifacts` | `true` makes `gs-pull-request`, `gs-qa-scenarios`, and `gs-review-pr-reply` also publish their evidence as a GitHub pull request artifact, a GitHub.com public preview. The description or comment still carries the evidence for reviewers without the preview. |
 
 A model or setting you name in a request always wins over the file.

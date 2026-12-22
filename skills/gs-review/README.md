@@ -47,6 +47,8 @@ Add `-g` to install into your user skill directory instead of the current projec
 
 The report opens with a verdict of `Ship`, `Fix first`, or `Don't ship`. Then it gives a sketch of what changed, the numbered findings with a failure trace and a fix each, the evidence, and the merge danger. When the change has a linked ticket or spec, the report also compares what it asks for with what the change delivers, item by item, as delivered, missing, changed, or can't tell. When the change adds or modifies tests, the report also lists the ones that guard no behavior and should be removed. It finds them with `gs-find-bad-tests` when that skill is installed, and with a short rule of its own without it. It lists the comments and suppressions the change adds that should be removed in the same way, with `gs-find-bad-comments`. Neither list changes the verdict. Evidence covers the checks that ran and the findings that were refuted, and the Not checked line names what was not checked.
 
+When the branch's pull request carries GitHub pull request artifacts, a GitHub.com public preview, and the `gh pr-artifact` extension is installed, the review reads them as the author's evidence. Evidence lists each one that bears on the change and says when it is tied to an older commit than the pull request's head. An artifact never refutes a finding. The review stays read-only: it does not install the extension, and it never publishes, edits, or deletes an artifact.
+
 ## Project guidance with REVIEW.md
 
 A `REVIEW.md` tells `gs-review` how your project wants to be reviewed. The file is optional. Without one, the review runs on the skill's defaults.
