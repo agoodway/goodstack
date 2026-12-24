@@ -1,6 +1,6 @@
 ---
 name: gs-orchestrate
-description: "Keep one long-lived session coordinating many jobs across subagents, Amp orbs, T3 Code threads, cloud agents, or other machines: a Markdown ledger on disk, self-contained worker briefs with terse reports, a loop that reconciles every open job against live branches, pull requests, and threads, a plan's waves run through an integration branch, work branches kept local or in an Amp-hosted repository instead of pushed to GitHub, recovery after compaction or a restart, and a handoff to a fresh session, with every cleanup asked first. Use when the user asks to orchestrate, run this session as the orchestrator or coordinator, keep track of many agents or threads, dispatch and monitor work across workers, run an implementation plan's waves or phases in parallel, pick up an orchestration after compaction, hand the orchestration to a new session, or names gs-orchestrate. Only when the user asks for it."
+description: "Keep one long-lived session coordinating many jobs across subagents, Amp orbs, T3 Code threads, cloud agents, or other machines: a Markdown ledger on disk, self-contained worker briefs with terse reports, a loop that reconciles every open job against live branches, pull requests, and threads, a plan's waves run through an integration branch, work branches kept local or moved between Amp orbs as Git bundles instead of pushed to GitHub, recovery after compaction or a restart, and a handoff to a fresh session, with every cleanup asked first. Use when the user asks to orchestrate, run this session as the orchestrator or coordinator, keep track of many agents or threads, dispatch and monitor work across workers, run an implementation plan's waves or phases in parallel, pick up an orchestration after compaction, hand the orchestration to a new session, or names gs-orchestrate. Only when the user asks for it."
 disable-model-invocation: true
 ---
 
@@ -61,7 +61,7 @@ Start the ledger with this shape:
 Ledger: <absolute path or document link>
 Started: <ISO time> | Repository: <owner/repo or path> | Default branch: <branch>
 Integration branch: <branch and head SHA, or none> | Current wave: <number, or none>
-Branches shared at: <local, the share remote's name and URL, or origin> | Created for this run: <Amp-hosted project, bundle path, or none>
+Branches shared by: <local, bundles, origin (Amp-hosted), or origin> | Durable copy: <bundle path, origin, or none>
 
 ## Goal and stop condition
 
@@ -102,8 +102,7 @@ branch, merge verified job branches into it, share it as in **Share branches
 without pushing to the code host**, and start each next wave, as in **Run the
 plan in waves**. Tell the user the integration branch name, record it in the
 ledger, and start without asking for approval. Do not ask for approval
-between waves. Still bring `needs input` questions and
-blockers to the user.
+between waves. Still bring `needs input` questions and blockers to the user.
 
 If the user says not to use an integration branch, follow that, record it as
 a standing decision, and stop after each wave and ask how to combine its
@@ -121,52 +120,83 @@ record it in the ledger header.
 ## Share branches without pushing to the code host
 
 Job branches and the integration branch are working state. Every branch
-pushed to `origin` stays on GitHub or the team's code host until someone
-deletes it, so share them somewhere else. Before you start the first job,
-choose one place by where the workers run, record it in the ledger header as
-`Branches shared at`, and tell the user:
+pushed to GitHub or the team's code host stays there until someone deletes
+it, so share them another way. Never create another repository or project to
+hold them. Before you start the first job, choose one way by where the
+workers run, record it in the ledger header as `Branches shared by`, and tell
+the user:
 
 1. **Workers on the coordinator's machine**, such as subagents, worktree
    subagents, or tmux sessions on the same machine. Keep every branch local
    and push nothing. Worktrees of one repository share its branches, so the
    coordinator sees a worker's commit as soon as it lands. Record `local`.
-2. **Workers in Amp orbs** (Amp only, optional). Share branches through an
-   Amp-hosted Git repository created for this run. Create it with Amp's
-   project tools, such as `manage_amp` with topic `projects`, operation
-   `create`, owner `workspace`, repository mode `amp-hosted`, and a name that
-   says it is temporary, such as `orchestrate-<repo>-<short-goal>`. That asks
-   the user to approve it. Add it as a remote named `share` with
-   `git remote add share <repository URL>`, and record the remote and the
-   project under `Created for this run`. Workers still start in the
-   repository's own project and add the same remote. Amp's Git credential
-   helper signs orbs in to it, so a brief carries no token.
-3. **Workers that can reach neither**, such as cloud agents or other machines
-   with only `origin` in common. Tell the user before the first push that
-   job branches will go to `origin`, which ones, and why. Record that in the
-   decisions log, record `origin` as the sharing place, and offer to run
-   those jobs locally or in orbs instead.
+2. **Workers in Amp orbs** (Amp only, optional). Start each worker as a
+   thread in the project this session runs in. Which way to share depends on
+   where that project's repository lives. Run `git remote get-url origin`:
+   - A URL that starts with `https://ampcode.com/@` means Amp hosts the
+     repository, so `origin` is not GitHub or the team's code host. Workers
+     push their job branches to `origin`, and you push the integration
+     branch there. No bundles are needed. Record `origin (Amp-hosted)`.
+   - Any other URL, such as `https://github.com/...`, means `origin` is the
+     code host. Keep branches local on each orb and move commits between
+     orbs as Git bundles, as in **Move commits as bundles**. Record
+     `bundles`.
+3. **Workers that reach only `origin`**, such as cloud agents or other
+   machines outside Amp. Tell the user before the first push that job
+   branches will go to `origin`, which ones, and why. Record that in the
+   decisions log, record `origin` as the way branches are shared, and offer
+   to run those jobs locally or in orbs instead.
 
-When workers run in more than one kind of place, use the first place in this
+When workers run in more than one kind of place, use the first way in this
 list that all of them reach.
 
-Unless the ledger records `origin` as the sharing place, push to `origin` only
-when the user asks, such as for the finished integration branch or for a pull
-request. Record each request in the decisions log. A pull request needs its
-branch on `origin`, so brief a job to open one only when the user asked for
-it.
+Unless the ledger shares branches by `origin`, push to `origin` only when the
+user asks, such as for the finished integration branch or for a pull request.
+Record each request in the decisions log. A pull request needs its branch on
+`origin`, so brief a job to open one only when the user asked for it.
 
-When the coordinator's machine may be deleted before the session ends, such
-as an idle Amp orb, local branches and worktrees go with it. Keep a copy that
-outlives it:
+### Move commits as bundles
 
-- In Amp, push the integration branch and each `done` job branch to the
-  `share` remote as soon as they change, even when every worker is local.
-  Create the Amp-hosted repository as in the second case when the run has
-  none.
-- Elsewhere, after each change, write a Git bundle of those branches to the
-  folder the harness restores after a restart, with `git bundle create
-  <folder>/<short-goal>.bundle <integration branch> <job branches>`. Record
-  the bundle path in the ledger. To restore, run
+Amp's thread file transfer tools move files between two threads'
+workspaces: `upload_thread_file` sends one file of up to 4 MiB, and
+`download_thread_file` fetches one. A Git bundle carries commits in one file. Leave out the commits
+both sides already have, so the bundle stays small: name them after `--not`.
+
+- **A worker's result.** The worker commits on its job branch and pushes
+  nothing. It writes `git bundle create <file> <job branch> --not <base SHA>`
+  and uploads the file into your workspace, such as
+  `.amp/in/orb-backup/<job>.bundle`. Its report names that path and the head
+  SHA. You run `git bundle verify <file>`, then
+  `git fetch <file> <job branch>:<job branch>`, and check that
+  `git rev-parse <job branch>` matches the reported SHA.
+- **A base or integration branch for a worker.** When the worker's base is
+  already on `origin`, such as the default branch, the worker fetches it from
+  there. Otherwise, write `git bundle create <file> <branch> --not
+  origin/<default> <commits the worker already has>`, start the worker with a
+  brief that says to wait for it, upload the file into the worker's
+  workspace, and message the worker the path and the head SHA. The worker
+  runs `git bundle verify` and `git fetch` the same way and checks the SHA.
+- When `git bundle verify` reports a missing commit, the receiver lacks a
+  commit the bundle leaves out. Write a new bundle that leaves out fewer
+  commits. When a bundle is over 4 MiB, tell the user.
+
+### Keep a copy that outlives the coordinator's machine
+
+The coordinator's machine may be deleted before the session ends, and local
+branches go with it. Amp, for one, deletes an idle orb after 7 days without
+use. Before it does, it restores only the thread's Git changes, with unpushed
+commits returned as uncommitted edits, and, on Amp's built-in orbs, the files in
+`.amp/in/orb-backup/`. It never stores that folder from a self-hosted orb.
+
+- When the ledger shares branches by `origin`, `origin` already holds them.
+- Otherwise, after each merge into the integration branch and each job marked
+  `done`, write `git bundle create <folder>/<short-goal>.bundle <integration
+  branch> <done job branches> --not origin/<default>`. In Amp, the folder is
+  `.amp/in/orb-backup/`. Elsewhere, it is the folder the harness restores
+  after a restart. When there is no such folder, such as on a self-hosted
+  orb, tell the user that the branches live only on this machine.
+- Record the bundle path in the ledger header as `Durable copy`. To restore
+  it, run `git fetch origin <default>`, then
   `git fetch <bundle path> 'refs/heads/*:refs/heads/*'`.
 
 ## Hand jobs to other skills
@@ -182,8 +212,8 @@ close, delete, or remove something. Tell the run to list those items in its
 report and leave them in place. The one exception is a scratch worktree the
 run created for its own readiness check, which holds no commits.
 **Share branches without pushing to the code host** binds them the same way:
-name the sharing place in the run's brief, even where that skill's own rules
-say to push.
+name the way branches are shared in the run's brief, even where that skill's
+own rules say to push.
 
 - Many small, independent changes that each prove themselves: `gs-swarm`.
 - A batch of open pull requests to sort for merging: `gs-triage-prs`.
@@ -214,8 +244,8 @@ writer at a time. Give jobs that change code in parallel their own checkout: a
 separate thread on its own machine, such as an Amp orb, or a worktree.
 
 A worker on another machine sees none of the coordinator's local commits or
-branches. Push its base branch to the sharing place first, or name a base that
-already exists there, such as the default branch on `origin`.
+branches. Name a base that already exists on `origin`, such as the default
+branch, or send the worker its base as in **Move commits as bundles**.
 
 A worker has not seen this session, so each brief stands alone:
 
@@ -223,10 +253,12 @@ A worker has not seen this session, so each brief stands alone:
 - Its scope: the files, modules, or pull requests it may touch, and what it
   must leave alone, including the standing instructions that apply.
 - The base branch, which is the integration branch in a wave plan, and where
-  to get it: the local branch, or the commands to fetch it, such as
-  `git remote add share <URL>` and `git fetch share <base>`.
+  to get it: the local branch, `git fetch origin <base>`, or the bundle you
+  will upload into its workspace, with the path and head SHA.
 - The job's own branch, and where to put the result: commit it locally and
-  push nothing, or push the branch to the sharing place, such as `share`.
+  push nothing, push it to `origin` when the ledger shares branches by
+  `origin`, or write a bundle of it and upload it into your workspace, as in
+  **Move commits as bundles**, with your thread ID.
 - Whether to open a pull request. Say yes only when the user asked for one,
   and tell it to pass the body to `gh` from a file outside the repository.
 - The checks that prove the job is done.
@@ -265,11 +297,13 @@ reconcile every open job against live state:
 
 To reconcile a job, check what actually exists, with short commands:
 
-- The branch, in the place the ledger records as `Branches shared at`. For a
-  local branch, `git rev-parse <branch>` gives the head SHA and
-  `git log --oneline <default>..<branch>` its commits. For a remote, use
-  `git ls-remote <remote> <branch>`, then `git fetch <remote> <branch>` and
-  `git log --oneline <default>..<remote>/<branch>`. Also check `origin` for a
+- The branch, the way the ledger's `Branches shared by` says. For a local
+  branch, or one fetched from a worker's bundle, `git rev-parse <branch>`
+  gives the head SHA and `git log --oneline <default>..<branch>` its commits.
+  A job shared by bundles has nothing to check until its bundle arrives, so
+  check the worker instead. For `origin`, use `git ls-remote origin <branch>`,
+  then `git fetch origin <branch>` and
+  `git log --oneline <default>..origin/<branch>`. Also check `origin` for a
   branch the user asked to push there.
 - The pull request: `gh pr view <number> --json
   state,headRefOid,isDraft,mergeable,statusCheckRollup` or the host's
@@ -295,8 +329,9 @@ for, and never ask a worker for a commit or pull request its brief did not
 call for.
 
 - When the brief asked for a commit, the SHA the worker reported is the head
-  of its branch in the place the brief named: the local branch, or the branch
-  on that remote.
+  of its branch where the brief put it: the local branch, the branch fetched
+  from its bundle after `git bundle verify` passed, or the branch on
+  `origin`.
 - When the brief asked for a pull request, it exists, is open or in the state
   the brief asked for, and its head SHA matches that commit.
 - The checks the brief named have passed on that commit, or the worker's
@@ -315,16 +350,16 @@ unless the user said not to. Each wave builds on the one before it:
 1. Create the integration branch, such as `orchestrate/<short-goal>`, from the
    default branch, unless the user names one. Never use the default branch.
    Tell the user the integration branch name, and record it in the ledger.
-2. Share the integration branch in the place the ledger names: keep it local,
-   or push it to the remote the ledger names. Push it to `origin` only when
-   the ledger records `origin` as the sharing place or the user asked. Record
-   its head SHA in the ledger. A worker on another machine sees only what you
-   shared.
+2. Share the integration branch the way the ledger names: keep it local,
+   send each worker a bundle of it as the worker starts, or push it to
+   `origin` when the ledger shares branches by `origin`. Push it to `origin`
+   otherwise only when the user asked. Record its head SHA in the ledger. A
+   worker on another machine sees only what you shared.
 3. Start each job in the current wave whose dependencies are all `done`, from
    the integration branch's head. Leave every other job `queued`. Never start
    a job whose dependency is only `reported`.
-4. When every job in the wave is `done`, fetch the job branches from the
-   sharing place when they are not local, then merge
+4. When every job in the wave is `done`, fetch the job branches from
+   `origin` or from their bundles when they are not local, then merge
    each one into the integration branch with `git merge --no-ff`, in the
    plan's order. Run the repository's checks on the result, and read only
    their summary.
@@ -333,9 +368,8 @@ unless the user said not to. Each wave builds on the one before it:
    in the same wave, based on the integration branch, with the conflict or the
    failing check in its brief, and merge its branch when it is `done`.
 6. When the checks pass, share the integration branch as in step 2, update
-   the bundle when the ledger records one, record the wave as
-   finished with the new head SHA, and start the next wave without asking for
-   approval. If the user asked to approve each wave, wait for that approval
+   the durable copy, record the wave as finished with the new head SHA, and
+   start the next wave without asking for approval. If the user asked to approve each wave, wait for that approval
    before the next wave.
 
 After the last wave, the integration branch holds the whole plan. Report it
@@ -352,19 +386,18 @@ in waves**, unless the user said not to use one. Never merge it into the
 default branch, push it to `origin` only as step 2 of that section allows,
 and never delete the job branches after merging them.
 
-Cleanup includes the shared copies: job and integration branches on the
-`share` remote or on `origin`, the Amp-hosted project created for the run, and
-any bundle the ledger records. Never delete or archive any of them on your
-own. List them with the rest, and ask.
+Cleanup includes the shared copies: job and integration branches on
+`origin`, the bundles in your workspace and in each worker's, and the durable
+copy the ledger records. Never delete any of them on your own. List them with
+the rest, and ask.
 
 When jobs are `done`, list what is ready to settle in one table, and ask the
 user which items to act on and how:
 
-| Job | Pull request | Branch | Shared at | Worktree | Worker | Ready to |
+| Job | Pull request | Branch | Shared by | Worktree | Worker | Ready to |
 | --- | --- | --- | --- | --- | --- | --- |
 
-Add a row for each thing the run created to share branches, such as the
-Amp-hosted project or a bundle.
+Add a row for the durable copy when the ledger records a bundle.
 
 To decide which pull requests to merge and in what order, point the user to
 `gs-triage-prs` when it is installed. Act only on the items the user names,
@@ -397,13 +430,14 @@ no other action until these steps are done:
    `.scratch/orchestrate/`, and in `${TMPDIR:-/tmp}/gs-orchestrate/`. Ask the
    user when more than one ledger could match.
 2. Reread the goal, the stop condition, and the decisions log.
-3. Read `Branches shared at` and `Created for this run`. When the machine
-   was replaced and local branches are gone, fetch them back from the `share`
-   remote or the bundle the ledger records.
-4. Reconcile every job that is not `done` or `cleaned` against live state, in
-   the place the ledger names. In a wave plan, also check that the
-   integration branch's head there matches the ledger, and finish or abort
-   any merge left in progress.
+3. Read `Branches shared by` and `Durable copy`. When the machine was
+   replaced and local branches are gone, restore them from the durable copy,
+   as in **Keep a copy that outlives the coordinator's machine**, or fetch
+   them from `origin` when the ledger shares branches there.
+4. Reconcile every job that is not `done` or `cleaned` against live state,
+   the way the ledger names. In a wave plan, also check that the integration
+   branch's head matches the ledger, and finish or abort any merge left in
+   progress.
 5. Tell the user in a few lines what changed since the ledger's last update,
    then continue from the ledger's next steps.
 
@@ -422,11 +456,13 @@ when the session must end before the stop condition holds.
    skill, the ledger location, where branches are shared, the open jobs with
    their worker IDs, the standing decisions that still apply, and the next
    step. For example: "Use `gs-orchestrate` and resume from
-   `<ledger location>`. Branches are shared at <local or remote URL>. Open
-   jobs: <job> on <worker ID>. Next: <step>." A new session on another
-   machine sees no local branches, so push them to `share`, or write the
-   bundle, before you hand off.
+   `<ledger location>`. Branches are shared by <way>, with the durable copy
+   at <path or origin>. Open jobs: <job> on <worker ID>. Next: <step>." A new
+   session on another machine sees no local branches, so update the durable
+   copy and, in Amp, upload it into the new session's workspace, or name the
+   branches on `origin` when the ledger shares them there.
 5. Workers still send reports to this session. Once the new session exists,
-   send each open worker its ID as the new reply address, and record the
+   send each open worker its ID as the new reply address and, when branches
+   are shared by bundles, as the thread to upload bundles to. Record the
    change in the ledger. The new session reconciles any worker that could not
    be reached from live state.
