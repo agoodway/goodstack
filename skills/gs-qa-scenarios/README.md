@@ -6,9 +6,11 @@ This skill is original to this repo. It calls other skills from this repo when t
 
 The skill changes no code. It prints the scenarios in chat, and it saves them to a file or posts them on the pull request only when you ask.
 
-The skill has three modes. Write, the default, writes the scenarios and prints them. Write and run writes the scenarios, then runs them through the project's `verify-*` skill. Run takes scenarios written earlier, from a Markdown file, a pull request comment, or the chat, and runs them without rewriting them. Both run modes report each scenario as passed, failed, or not run, and save the evidence under `.verify/<app>/<run-id>/` with a `run.md` index that is never committed. A project without a `verify-*` skill needs one first, which `gs-create-verification-skill` makes.
+The skill has three modes. Write, the default, writes the scenarios and prints them. Write and run writes the scenarios, then runs them through the project's `verify-*` skill. Run takes scenarios written earlier, from a Markdown file, a pull request comment or artifact, or the chat, and runs them without rewriting them. Both run modes report each scenario as passed, failed, or not run, and save the evidence under `.verify/<app>/<run-id>/` with a `run.md` index that is never committed. A project without a `verify-*` skill needs one first, which `gs-create-verification-skill` makes.
 
 When you ask, the skill posts a run's results on the pull request as one comment. Each screenshot and recording sits under the result it proves, uploaded with `gh pr comment --attach`.
+
+The skill also offers to publish a run as a `qa-results` GitHub pull request artifact, in place of the comment or alongside it. Artifacts are a GitHub.com public preview that each reviewer turns on under Feature preview, so the comment stays the default, and the skill warns you when you pick the artifact alone. A project whose `.goodstack.toml` sets `artifacts = true` under `[pull-request]` gets the artifact alongside every posted comment. The artifact is tied to the commit the app was built from, and a rerun updates it in place. Run mode reads scenarios saved in an artifact too, and says when the artifact describes an older commit than the pull request's head. Publishing uses the `gh pr-artifact` extension, which the skill asks before installing.
 
 ## Use cases
 
@@ -55,6 +57,7 @@ Reading a pull request or posting to one requires the `gh` CLI, installed and au
 /gs-qa-scenarios run qa.md             # run saved scenarios from a file
 /gs-qa-scenarios run 482               # run the scenarios posted on a pull request
 /gs-qa-scenarios run 482 and post the results  # run them, then post the results with screenshots
+/gs-qa-scenarios run 482 and publish the results as an artifact  # also publish them as qa-results
 ```
 
 The skill runs only when you ask for it.

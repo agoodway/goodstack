@@ -101,3 +101,24 @@ When `gh pr comment --help` does not list `--attach`, replace each image with it
 3. Write the body to a file outside the repository and pass that file to the command, so comment text never becomes shell syntax. For example, `gh pr comment <number> --body-file <file> --attach <path>`, or `gh api ... --input <file>` for a review or an inline comment.
 4. Confirm GitHub returned the comment or review URL.
 5. Resolve a review thread only after its response was posted successfully.
+
+## Publish a pull request artifact
+
+A GitHub pull request artifact is a Markdown or HTML document in the pull request's **Artifacts** tab, tied to the commit it describes. Artifacts are a public preview on GitHub.com only, and each person turns them on under **Feature preview**, so a reviewer who has not turned them on sees no Artifacts tab. Skills such as `gs-pull-request`, `gs-qa-scenarios`, and `gs-review-pr-reply` follow these rules when they publish evidence as an artifact.
+
+- Publish only when the user asks, or when the project's `.goodstack.toml` sets `artifacts = true` under `[pull-request]`. Otherwise post the description or comment alone, as before.
+- The description or comment stays the default, and it stays the fallback. Keep the evidence there, or a short summary with its result, so a reviewer without the preview still sees it. When the user asks for an artifact in place of a comment, say once that reviewers without the preview will not see it.
+- Publish with the `gh pr-artifact` extension. Check for it with `gh pr-artifact --help`. When it is missing, ask the user before you run `gh extension install github/gh-pr-artifact`, and never install it without a yes. A harness connected to GitHub MCP Server v2.3.0 or later with its `pull_request_artifacts` feature turned on can publish through that server instead. The REST endpoint is `PUT /repos/{owner}/{repo}/pulls/{pr_number}/artifacts/{name}`.
+- Give each kind of artifact one stable name, such as `verification-report`, `qa-results`, or `review-summary`, so a rerun updates your artifact in place instead of adding another. Publishing under a name you already used saves a new version of your own artifact and never touches anyone else's.
+- Tie the artifact to the full 40-character SHA of the commit its evidence describes, with `--commit <sha>`. Without the flag, `gh pr-artifact` ties it to the pull request's current head, which may be newer than the evidence. Never pass `--commit ''`.
+- Open the body with the note from Attribution, and write it by the rules in Writing.
+- Check the body and every file you attach for secrets, tokens, absolute local paths, a real person's data, and other private details, as Post and Attach images and video say. Look at every image first.
+- Never delete an artifact, yours or anyone else's. To correct one, publish it again under the same name. Removing one is the user's call.
+
+Write the body to a file outside the repository, and run the command from the repository root, so image paths resolve the same way they do for `gh pr comment`:
+
+```bash
+gh pr-artifact publish <pr> --name <name> --body-file <file> --commit <sha> --attach <path> --attach <path>
+```
+
+Each `--attach` uploads one image or video that the body references by path, up to 50 per command. When the output says `created` or `updated` with no reason, the artifact is saved. A saved artifact with a reason and a non-zero exit lost some attachments: name the missing files to the user, and do not publish again in a loop. When `gh pr-artifact` fails for any other reason, such as a pull request outside GitHub.com or an account without the preview, say why in one line and keep the description or comment as the only copy of the evidence.

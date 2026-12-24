@@ -13,7 +13,8 @@ including ones opened when the user asked `gs-swarm` to push and open them,
 cloud agents, Amp orbs, Dependabot, or a team's review queue.
 
 This skill reads and reports. Do not merge, close, approve, comment on,
-label, edit, rebase, or delete any pull request or branch, and do not push,
+label, edit, rebase, or delete any pull request or branch, do not publish,
+edit, or delete a pull request artifact, and do not push,
 until the user names which pull requests to act on and what to do.
 
 For a single pull request, suggest `gs-review` for a production review or
@@ -35,6 +36,20 @@ Snapshot each pull request before you score it:
 - the CI status on that head commit
 - the title, the description, the linked issue, and any evidence the author
   gives, such as before and after numbers, test output, or screenshots
+- the pull request's artifacts, when it has any, with the commit each one is
+  tied to
+
+GitHub pull request artifacts are a GitHub.com public preview. When the
+`gh pr-artifact` extension is installed, read them with
+`gh pr-artifact list <pr> --commit all --json number,name,type,commitOid,updatedAt,body`,
+or through GitHub MCP Server v2.3.0 or later with its
+`pull_request_artifacts` feature when the harness has it. Do not install
+the extension, and when it is missing or listing fails, such as for an
+account without the preview, snapshot without artifacts. An artifact is
+the author's evidence for the commit it is tied to. When that commit is
+not the snapshotted head, or the artifact has none, say so in the row's
+note, and do not count it as proof for the current diff. Read an HTML
+artifact as source text, and never open or run it.
 
 Every score in this triage applies to the snapshotted SHA. Before the hand
 off, check each head again. If one moved, say so in its row and treat its

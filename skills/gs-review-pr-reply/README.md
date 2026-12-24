@@ -44,6 +44,7 @@ Run `/gs-review` first.
 /gs-review-pr-reply                              # post every finding
 /gs-review-pr-reply blockers only                # pick findings with a prompt
 /gs-review-pr-reply 1 and 3, skip the test one
+/gs-review-pr-reply blockers only, and publish an artifact
 ```
 
 The skill shows the full draft and waits for approval before posting. It posts with the `COMMENT` event and never approves, requests changes, or resolves threads.
@@ -54,5 +55,6 @@ The skill shows the full draft and waits for approval before posting. It posts w
 - Each finding whose line is in the pull request diff gets an inline comment. The comment shows the failure as a trace tree, a sequence diagram, or pseudocode, then a fix. When the fix replaces exactly the commented lines, it is a GitHub suggestion the author can apply in one click.
 - A finding whose line is not in the diff goes in the overview.
 - Every comment opens with a note naming the model and the user it is posting for.
+- When you ask, or when `.goodstack.toml` sets `artifacts = true` under `[pull-request]`, the skill also publishes the overview as a `review-summary` GitHub pull request artifact, tied to the commit the review was posted against. Artifacts are a GitHub.com public preview that each reviewer turns on under Feature preview, so the review and its inline comments still post as before. A later run updates the same artifact in place. Publishing uses the `gh pr-artifact` extension, which the skill asks before installing, and the draft you approve shows the artifact body.
 
 The comments follow the [`gs-pr-comment`](../gs-pr-comment/README.md) skill for the note, the writing, and the pictures. When that skill is not installed, a short set of fallback rules in this skill applies.

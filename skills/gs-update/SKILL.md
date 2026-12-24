@@ -69,6 +69,8 @@ variants = 3
 [pull-request]
 # false opens ready pull requests instead of drafts.
 draft = true
+# true also publishes evidence as GitHub pull request artifacts, a GitHub.com public preview.
+artifacts = false
 ```
 
 | Key | Default | Read by |
@@ -80,6 +82,7 @@ draft = true
 | `openspec-implement-tickets.parallel` | 3 | `gs-openspec-implement-tickets` |
 | `prototype.variants` | 3 | `gs-prototype` |
 | `pull-request.draft` | `true` | `gs-pull-request` |
+| `pull-request.artifacts` | `false` | `gs-pr-comment`, `gs-pull-request`, `gs-qa-scenarios`, `gs-review-pr-reply` |
 
 Rules for the values:
 
@@ -87,6 +90,7 @@ Rules for the values:
 - A model entry is a name the harness uses for the model, such as `claude-opus-5-5`, `anthropic/claude-opus-5-5`, or `opus`. A skill skips an entry it cannot match to a model the harness reaches. A model the user names in a request always wins over the file.
 - `review.providers` holds only `grok`, `claude`, `amp-thread`, and `claude-subagent`. `gs-review` still skips the provider that is the host and any provider that is not usable.
 - `amp_credits` is `true` or `false`. `gs-review` reads it from the file as it is at the review's base: `HEAD` for uncommitted changes, and the merge-base for a review of a branch against a ref. A branch review such as `/gs-review main` also reads it at the tip of `main` and spends only when both say `true`. Tell the user it applies to reviews of uncommitted work once committed, that turning it off on the base branch applies to branch reviews at once, and that turning it on reaches a branch cut earlier only after the branch rebases onto or merges that commit. Credits it allows pay for inference; the child's orb is billed on its own.
+- `artifacts` is `true` or `false`. With `true`, the skills that read it publish their evidence as a GitHub pull request artifact as well as in the description or comment, which still carries the evidence. Tell the user that artifacts are a GitHub.com public preview each reviewer turns on under Feature preview, and that publishing needs the `github/gh-pr-artifact` extension for `gh`, which those skills ask before installing.
 - `parallel` is a whole number of at least 1, and `variants` is a whole number from 2 to 5.
 
 ## Write the settings

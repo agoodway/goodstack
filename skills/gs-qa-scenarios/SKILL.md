@@ -28,7 +28,7 @@ The user picks a mode in prose. With no mode named, use write.
 
 With no argument, write scenarios for the current branch against the default branch. A number or URL names a pull request. A focus is an area or a question, such as "the checkout page" or "only the admin changes".
 
-In run mode, the argument names the saved scenarios: a Markdown file, a pull request whose comment holds them, or nothing when they are in the chat. A focus names the scenarios to run, such as "only the Must scenarios" or "scenario 3".
+In run mode, the argument names the saved scenarios: a Markdown file, a pull request whose comment or artifact holds them, or nothing when they are in the chat. A focus names the scenarios to run, such as "only the Must scenarios" or "scenario 3".
 
 ## 1. Read the change
 
@@ -260,11 +260,12 @@ In run mode, read the scenarios the user names and do not rewrite them:
 
 - A Markdown file: read it from the path the user gives.
 - A pull request comment: run `gh pr view [pr] --comments` and take the latest comment that holds a `# QA:` heading. The heading may follow a `> [!NOTE]` attribution, such as the one the `gs-pr-comment` skill adds, and the scenarios start at the heading. A comment that posts an earlier run holds the same scenarios. Ignore its ticks, result alerts, and evidence. When several comments could be meant, ask which one.
+- A pull request artifact: when the user names an artifact, or the pull request has no comment that holds the scenarios, and the `gh pr-artifact` extension is installed, run `gh pr-artifact list [pr] --commit all --json number,name,commitOid,updatedAt,body`. Take the artifact the user names, otherwise the latest one whose body holds a `# QA:` heading, such as a `qa-results` artifact from an earlier run. Read it the same way as a comment, and ignore an earlier run's ticks, result alerts, and evidence. When its `commitOid` is not the pull request's `headRefOid`, say which commit the artifact describes before you drive. Do not install the extension to read one. When it is missing, or listing fails because the account does not have the preview, use the comments.
 - The chat: take the scenarios from the conversation.
 
 When you find no scenarios in any of these places, say so, and offer write and run mode instead.
 
-Read the front matter first. In a file or the chat it opens the set. In a pull request comment it is the fenced block whose info string is `yaml qa-scenarios`. Its `source` says where the scenarios came from:
+Read the front matter first. In a file or the chat it opens the set. In a pull request comment or artifact it is the fenced block whose info string is `yaml qa-scenarios`. Its `source` says where the scenarios came from:
 
 - `diff`: the `branch`, `revision`, and `review` fields name what the scenarios cover. A set written before `review` existed has a `pr` key with a pull request URL in its place, and you read it as `review`. A set saved before front matter existed is a diff set, and the line under its title names the branch or pull request. A diff set whose regression checks name no scenario was written before regressions became scenarios. Run its scenarios, say under the Checklist heading that its regression checks were not driven, and offer write and run mode for a set that drives them.
 - `intent`: the `gs-openspec-qa-scenarios` skill wrote the set from the OpenSpec change in `change`. Run it against the branch or pull request the user names, or the current branch when they name none. A failed step means the implementation misses the requirement in that scenario's `covers`. A scenario without `covers` checks behavior from the proposal alone, as its `Covers:` line says. Keep `covers`, `coverage`, and each `Covers:` line in the results. In a `gs-qa-scenarios/1` or `qa-scenarios/2` set, each `coverage` row has `capability`, `requirement`, `scenario`, `status` (`covered` or `no_check`), `scenarios`, and an optional `reason`. A `no_check` row has no scenario to run, so it gets no result. A `qa-scenarios/1` set has `delta`, `qa`, and `no_check` on its rows instead. Read it the same way, and keep its rows and its format number as written.
@@ -279,7 +280,7 @@ Confirm that the app you drive is built from `<rev>`, as step 6 requires. Compar
 
 ### Drive
 
-1. Pick the run ID the verify skill's Evidence section uses, such as `20261119T143000Z-<short-sha>`, and create `.verify/<app>/<run-id>/`. Save the set you are about to run there as `scenarios.md`: copy a file byte for byte with `cp`, and write a set from a comment or the chat as you took it. Follow the verify skill's Evidence section, which keeps `.verify/` in `.gitignore`. Never stage or commit anything under `.verify/`.
+1. Pick the run ID the verify skill's Evidence section uses, such as `20261119T143000Z-<short-sha>`, and create `.verify/<app>/<run-id>/`. Save the set you are about to run there as `scenarios.md`: copy a file byte for byte with `cp`, and write a set from a comment, an artifact, or the chat as you took it. Follow the verify skill's Evidence section, which keeps `.verify/` in `.gitignore`. Never stage or commit anything under `.verify/`.
 2. Launch the app as the verify skill's Launch section says, with the Setup section's accounts, data, and flags.
 3. Run Doctor before the first drive. When Doctor fails, run Cleanup, report the failure, and mark every scenario not run.
 4. Drive each scenario in order, one step at a time, through the verify skill's Drive section. Compare what you observe with each Expect line. Scenarios saved in the older shape have one Expected line for the whole scenario, and you read it the same way. Capture the evidence the Evidence section asks for into the run folder.
@@ -391,3 +392,14 @@ gh pr comment [pr] --body-file [file] --attach [path] --attach [path]
 When `gh pr comment --help` does not list `--attach`, replace each image with its path in backticks, post the comment, and tell the user which files to drag into it on GitHub, or to upgrade `gh`. When `gh` prints the comment URL but exits non-zero, some uploads failed. Do not post again. Name the missing files so the user can add them.
 
 Attaching uploads a copy. Never stage or commit the files under `.verify/`.
+
+### Publish a run as an artifact
+
+A run can also go in a GitHub pull request artifact named `qa-results`, in the pull request's Artifacts tab. Artifacts are a GitHub.com public preview that each reviewer turns on for their own account. When the user asks to post a run on the pull request, offer the artifact once, in place of the comment or alongside it. Publish it when the user picks it, or alongside the comment without asking when the project's `.goodstack.toml` sets `artifacts = true` under `[pull-request]`. The comment stays the default.
+
+Follow the "Publish a pull request artifact" rules in the `gs-pr-comment` skill when it is installed. Without it, keep to these rules: publish with `gh pr-artifact publish`, ask the user before you run `gh extension install github/gh-pr-artifact` when the extension is missing, check the body and every attached file for secrets, tokens, and private details, and never delete an artifact.
+
+- The artifact body is the comment body from [Post a run with its evidence](#post-a-run-with-its-evidence), with the same images, the same `--attach` files, and the same `yaml qa-scenarios` block at the end, so run mode can read it back.
+- Tie it with `--commit` to the full SHA the app was built from, as `run.md` records it.
+- Publish under the name `qa-results` every time, so a rerun updates the artifact in place.
+- When the user picks the artifact in place of the comment, say that reviewers without the preview will not see the results. When the artifact cannot be published, say why and offer the comment.

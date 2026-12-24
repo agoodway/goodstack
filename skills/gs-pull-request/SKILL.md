@@ -156,6 +156,20 @@ Default to a draft. Open a ready pull request only when the user asks, or when t
 
 When the request was already approved, print the title, the body, and the pull request URL. Otherwise print the pull request URL on its own line.
 
+### Publish the evidence as an artifact
+
+GitHub pull request artifacts are a GitHub.com public preview that each reviewer turns on for their own account. After you open or update the pull request, also publish the evidence as an artifact named `verification-report`, but only when the user asks for it or the project's `.goodstack.toml` sets `artifacts = true` under `[pull-request]`. Otherwise skip this step.
+
+Follow the "Publish a pull request artifact" rules in the `gs-pr-comment` skill when it is installed. Read its `SKILL.md` the same way you found `gs-git-commit`'s. Without it, keep to these rules: publish with `gh pr-artifact publish`, ask the user before you run `gh extension install github/gh-pr-artifact` when the extension is missing, tie the artifact to a full commit SHA with `--commit`, check the body and every attached file for secrets, tokens, absolute local paths, and private details, and never delete an artifact.
+
+- The artifact holds the full Evidence: every feature a verify run drove and its result, the text proof, and each screenshot from `.verify/`, passed with `--attach`. Run the command from the repository root.
+- Tie it to the commit the evidence describes: the verify run's commit when a run applies, otherwise the head you pushed.
+- Open or update the pull request with the full Evidence first. Once the artifact is saved, shorten the description's Evidence with `gh pr edit`, and keep enough that reviewers without the preview still see the proof: what ran, what passed and failed, and the screenshot that shows the main result. End it with one line saying the full report is in the `verification-report` artifact.
+- When you wait for approval, print the artifact body and the shortened Evidence with the title and body.
+- When the artifact cannot be published, leave the full Evidence in the description and say why in one line.
+
+A rerun publishes under the same name, so the artifact updates in place.
+
 ## Errors
 
 When push or `gh` fails, say the command and the error. Inspect the remote branch and any existing pull request before retrying. Reuse a pull request that already exists.

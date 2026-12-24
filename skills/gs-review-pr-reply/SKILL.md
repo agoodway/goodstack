@@ -14,7 +14,7 @@ Post a `/gs-review` report to the current branch's pull request as one review: a
 /gs-review-pr-reply [selection prompt]
 ```
 
-The selection prompt is free text that says which findings to post, such as `blockers only`, `1 and 3`, `skip the test coverage one`, or `only what the second model confirmed`. With no prompt, post every finding.
+The selection prompt is free text that says which findings to post, such as `blockers only`, `1 and 3`, `skip the test coverage one`, or `only what the second model confirmed`. With no prompt, post every finding. The prompt may also ask for a `review-summary` artifact, such as `blockers only, and publish an artifact`, which Step 6 handles.
 
 ## Step 1: Find the report and the pull request
 
@@ -190,6 +190,7 @@ Print the draft in chat:
 - The skipped findings with their reasons, and the undecided ones flagged
 - Each list that was left out, with the reason, and the count of rows dropped from each list
 - A line saying the report is stale, when it is
+- The `review-summary` artifact body, when Step 6 will run
 
 Ask the user to approve. Apply any edits they ask for and show the changed comments again. Post only after the user approves.
 
@@ -220,3 +221,17 @@ For a range, add `"start_line"` and `"start_side": "RIGHT"`, with `line` as the 
 The event is always `COMMENT`. Approving, requesting changes, resolving threads, and pushing fixes stay with the user.
 
 If GitHub rejects the review because of a line, move that finding into the overview and post once more. Done when GitHub returns the review's `html_url`; print it with the count of inline comments posted.
+
+## Step 6: Publish the overview as an artifact
+
+GitHub pull request artifacts are a GitHub.com public preview that each reviewer turns on for their own account. Run this step only when the user asks for an artifact, in the selection prompt or later, or when the project's `.goodstack.toml` sets `artifacts = true` under `[pull-request]`. Otherwise stop after Step 5.
+
+The review stays as Step 5 posted it, with the same overview and the same inline comments, so reviewers without the preview see everything. The artifact adds a copy of the overview to the Artifacts tab.
+
+Follow the "Publish a pull request artifact" rules in the `gs-pr-comment` skill when it is installed. Without it, keep to these rules: publish with `gh pr-artifact publish`, ask the user before you run `gh extension install github/gh-pr-artifact` when the extension is missing, check the body for secrets, tokens, absolute local paths, and private details, and never delete an artifact.
+
+- The body is the posted overview, followed by one line that links the review's `html_url`.
+- Publish under the name `review-summary` every time, so a later run updates the artifact in place.
+- Tie it to `headRefOid` with `--commit`, the commit the review was posted against. When the report is stale, the body's first line after the callout says so, as the draft did.
+- Show the artifact body with the draft in Step 5, so one approval covers both.
+- When the artifact cannot be published, say why in one line. The posted review already carries everything.

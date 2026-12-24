@@ -169,7 +169,14 @@ Then offer these next steps, and wait for the user to choose:
   the repository's verification checks and report the result.
 - Push the selected branches and open pull requests only when the user
   explicitly asks. Pass each pull request description to `gh` from a file
-  outside the repository. If they later want to triage that batch of pull
+  outside the repository, and put the worker's before and after proof in
+  it. Mention that the same proof can also go in a `verification-report`
+  GitHub pull request artifact on each pull request, tied to the worker's
+  commit, and publish one only when the user asks for it. Artifacts are a
+  GitHub.com public preview, so the description keeps the proof either
+  way. Follow the artifact rules in `gs-pr-comment` when it is installed.
+  Without it, ask before you install `github/gh-pr-artifact`, and never
+  delete an artifact. If they later want to triage that batch of pull
   requests, point them to `gs-triage-prs` when it is installed.
 - Leave the branches and worktrees as they are, or clean up the ones the
   user no longer wants. Ask before you delete any unmerged work.
