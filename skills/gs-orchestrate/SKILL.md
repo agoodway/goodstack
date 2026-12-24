@@ -23,10 +23,10 @@ The ledger is one plain Markdown file. It outlives the context window, so the
 session can always rebuild its state from it. Only the coordinating session
 writes the ledger. Workers never write it.
 
-The session's machine may not last as long as the session. Amp, for one, can
-delete an idle orb and restore only the thread's Git changes and
-`.amp/in/orb-backup/` on the next message, so a gitignored or temp file is
-gone. When the harness offers a document that outlives the machine, such as an
+The session's machine may not last as long as the session. Amp, for one,
+replaces an orb when it is idle for 7 days or when someone changes its size or
+provider, and restores only the thread's Git changes and `.amp/in/orb-backup/`,
+so a gitignored or temp file is gone. When the harness offers a document that outlives the machine, such as an
 Amp artifact, keep the ledger there and keep a local copy for shell tools.
 People can edit such a document, so read it before each update and pass the
 revision you read, so that you never overwrite the user's edits. Otherwise,
@@ -150,8 +150,9 @@ the user:
 When workers run in more than one kind of place, use the first way in this
 list that all of them reach.
 
-Unless the ledger shares branches by `origin`, push to `origin` only when the
-user asks, such as for the finished integration branch or for a pull request.
+Sharing by `origin` means either `origin (Amp-hosted)` or `origin` in the
+ledger, here and below. Unless the ledger shares branches by `origin`, push to
+`origin` only when the user asks, such as for the finished integration branch or for a pull request.
 Record each request in the decisions log. A pull request needs its branch on
 `origin`, so brief a job to open one only when the user asked for it.
 
@@ -159,8 +160,9 @@ Record each request in the decisions log. A pull request needs its branch on
 
 Amp's thread file transfer tools move files between two threads'
 workspaces: `upload_thread_file` sends one file of up to 4 MiB, and
-`download_thread_file` fetches one. A Git bundle carries commits in one file. Leave out the commits
-both sides already have, so the bundle stays small: name them after `--not`.
+`download_thread_file` fetches one. A Git bundle carries commits in one
+file. Leave out the commits both sides already have, so the bundle stays
+small: name them after `--not`.
 
 - **A worker's result.** The worker commits on its job branch and pushes
   nothing. It writes `git bundle create <file> <job branch> --not <base SHA>`
@@ -178,26 +180,51 @@ both sides already have, so the bundle stays small: name them after `--not`.
   runs `git bundle verify` and `git fetch` the same way and checks the SHA.
 - When `git bundle verify` reports a missing commit, the receiver lacks a
   commit the bundle leaves out. Write a new bundle that leaves out fewer
-  commits. When a bundle is over 4 MiB, tell the user.
+  commits.
+- When a bundle is over 4 MiB, first leave out more commits both sides have,
+  such as the worker's base or the last integration head it fetched. When it
+  is still too big, tell the user and offer the choices that exist: run that
+  job on the coordinator's machine, where it needs no transfer, or approve a
+  push of that branch to `origin`.
 
 ### Keep a copy that outlives the coordinator's machine
 
-The coordinator's machine may be deleted before the session ends, and local
-branches go with it. Amp, for one, deletes an idle orb after 7 days without
-use. Before it does, it restores only the thread's Git changes, with unpushed
-commits returned as uncommitted edits, and, on Amp's built-in orbs, the files in
-`.amp/in/orb-backup/`. It never stores that folder from a self-hosted orb.
+The coordinator's machine may be replaced before the session ends. Amp, for
+one, replaces an orb after 7 days without use, and also when someone changes
+its size or provider. Its docs say the new orb gets back the thread's Git
+changes, with unpushed commits returned as uncommitted edits, and, on Amp's
+built-in orbs, the files in `.amp/in/orb-backup/`. It never stores that folder
+from a self-hosted orb. Local branches may come back too, but do not count on
+it: after a replacement, check which branches exist before you use them.
 
-- When the ledger shares branches by `origin`, `origin` already holds them.
+- When the ledger shares branches by `origin`, including
+  `origin (Amp-hosted)`, `origin` already holds them.
 - Otherwise, after each merge into the integration branch and each job marked
   `done`, write `git bundle create <folder>/<short-goal>.bundle <integration
   branch> <done job branches> --not origin/<default>`. In Amp, the folder is
   `.amp/in/orb-backup/`. Elsewhere, it is the folder the harness restores
   after a restart. When there is no such folder, such as on a self-hosted
   orb, tell the user that the branches live only on this machine.
-- Record the bundle path in the ledger header as `Durable copy`. To restore
-  it, run `git fetch origin <default>`, then
-  `git fetch <bundle path> 'refs/heads/*:refs/heads/*'`.
+- Record the bundle path in the ledger header as `Durable copy`.
+
+To restore, use only the bundle at the ledger's `Durable copy` path, never an
+older per-job bundle in the same folder. Run `git fetch origin <default>` and
+`git bundle verify <bundle>`, then list its branches with
+`git bundle list-heads <bundle>`. For each branch it lists, compare it with
+`git rev-parse --verify --quiet refs/heads/<branch>`:
+
+- Missing locally: restore that branch alone, with
+  `git fetch <bundle> refs/heads/<branch>:refs/heads/<branch>`.
+- The same SHA: leave it.
+- A different SHA: never force over it. Fetch the bundle's copy aside with
+  `git fetch <bundle> refs/heads/<branch>:refs/restore/<branch>`, compare with
+  `git log --oneline --left-right <branch>...refs/restore/<branch>`, and check
+  the head SHA in the ledger. When only the local side has commits, keep the
+  local branch. When only the bundle has commits, fast-forward it with
+  `git fetch <bundle> refs/heads/<branch>:refs/heads/<branch>`, which
+  refuses anything but a fast-forward. When both sides have commits, the
+  branches have diverged, so ask the user. Delete the aside copy afterwards
+  with `git update-ref -d refs/restore/<branch>`.
 
 ## Hand jobs to other skills
 
@@ -352,7 +379,8 @@ unless the user said not to. Each wave builds on the one before it:
    Tell the user the integration branch name, and record it in the ledger.
 2. Share the integration branch the way the ledger names: keep it local,
    send each worker a bundle of it as the worker starts, or push it to
-   `origin` when the ledger shares branches by `origin`. Push it to `origin`
+   `origin` when the ledger shares branches by `origin`, including
+   `origin (Amp-hosted)`. Push it to `origin`
    otherwise only when the user asked. Record its head SHA in the ledger. A
    worker on another machine sees only what you shared.
 3. Start each job in the current wave whose dependencies are all `done`, from
@@ -430,10 +458,11 @@ no other action until these steps are done:
    `.scratch/orchestrate/`, and in `${TMPDIR:-/tmp}/gs-orchestrate/`. Ask the
    user when more than one ledger could match.
 2. Reread the goal, the stop condition, and the decisions log.
-3. Read `Branches shared by` and `Durable copy`. When the machine was
-   replaced and local branches are gone, restore them from the durable copy,
-   as in **Keep a copy that outlives the coordinator's machine**, or fetch
-   them from `origin` when the ledger shares branches there.
+3. Read `Branches shared by` and `Durable copy`. When the machine may have
+   been replaced, check which local branches exist. Restore only the missing
+   ones from the `Durable copy` bundle, and settle any branch at a different
+   SHA, as in **Keep a copy that outlives the coordinator's machine**, or
+   fetch them from `origin` when the ledger shares branches there.
 4. Reconcile every job that is not `done` or `cleaned` against live state,
    the way the ledger names. In a wave plan, also check that the integration
    branch's head matches the ledger, and finish or abort any merge left in
