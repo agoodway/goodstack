@@ -96,10 +96,17 @@ choose a reasonable value, say what you chose, and continue.
 
 When the user gives a plan that splits the work into waves or phases, copy
 each job into the ledger with its wave and the jobs it depends on, in the
-plan's order. Then ask once for approval to run the waves through an
-integration branch, as in **Run the plan in waves**, and record the answer as
-a standing decision. Without that approval, stop after each wave and ask how
-to combine its branches.
+plan's order. Giving that plan counts as approval to create an integration
+branch, merge verified job branches into it, push it, and start each next
+wave, as in **Run the plan in waves**. Tell the user the integration branch
+name, record it in the ledger, and start without asking for approval. Do not
+ask for approval between waves. Still bring `needs input` questions and
+blockers to the user.
+
+If the user says not to use an integration branch, follow that, record it as
+a standing decision, and stop after each wave and ask how to combine its
+branches. If the user asks to approve each wave, follow that, record it as a
+standing decision, and wait for that approval before you start each wave.
 
 Record every standing instruction the user gives in the decisions log with a
 timestamp as soon as they give it, such as "never touch the billing module" or
@@ -237,11 +244,12 @@ and ask the worker to fix it or tell the user.
 
 ## Run the plan in waves
 
-When the plan has waves and the user approved an integration branch, each
-wave builds on the one before it:
+When the user gives a plan with waves, run it through an integration branch
+unless the user said not to. Each wave builds on the one before it:
 
 1. Create the integration branch, such as `orchestrate/<short-goal>`, from the
    default branch, unless the user names one. Never use the default branch.
+   Tell the user the integration branch name, and record it in the ledger.
 2. Push the integration branch, and record its head SHA in the ledger. A
    worker on another machine starts from the remote, so it sees only what you
    pushed.
@@ -257,7 +265,9 @@ wave builds on the one before it:
    in the same wave, based on the integration branch, with the conflict or the
    failing check in its brief, and merge its branch when it is `done`.
 6. When the checks pass, push the integration branch, record the wave as
-   finished with the new head SHA, and start the next wave.
+   finished with the new head SHA, and start the next wave without asking for
+   approval. If the user asked to approve each wave, wait for that approval
+   before the next wave.
 
 After the last wave, the integration branch holds the whole plan. Report it
 with its checks, and offer it to settle as in **Settle and clean up only when
@@ -268,9 +278,9 @@ asked**.
 Never merge or close a pull request, delete a branch, remove a worktree,
 archive an orb, or stop or close a thread or agent on your own, even after you
 verify the work is pushed. The one exception is a wave plan's integration
-branch, after the user approved it: merge `done` job branches into it and push
-it, as in **Run the plan in waves**. Never merge it into the default branch,
-and never delete the job branches after merging them.
+branch: merge `done` job branches into it and push it, as in **Run the plan in
+waves**, unless the user said not to use one. Never merge it into the default
+branch, and never delete the job branches after merging them.
 
 When jobs are `done`, list what is ready to settle in one table, and ask the
 user which items to act on and how:
