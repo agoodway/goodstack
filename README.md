@@ -2,7 +2,7 @@
 
 This repo publishes agent skills. They review and ship code, explain a codebase, test a design before you build it, and edit prose. Each skill installs on its own with the skills CLI. The source is `agoodway/goodstack`.
 
-The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Five skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Grok, Claude, and Amp tools it can ask for a second opinion. `gs-openspec-implement-tickets` names T3 Code, Amp, and Claude Code for its thread mode. `gs-council` names the T3 Code tools that can start its delegates. `gs-swarm` names Amp orbs and T3 Code threads as places its workers can run. `gs-orchestrate` names Amp orbs, T3 Code threads, and cloud agents as places its jobs can run.
+The skills are written to run in Claude Code, Codex, Cursor, Amp, and any other harness that reads skills. Four skills name specific tools for an optional feature, and each says what it does without them. `gs-review` names the Grok, Claude, and Amp tools it can ask for a second opinion. `gs-council` names the T3 Code tools that can start its delegates. `gs-swarm` names Amp orbs and T3 Code threads as places its workers can run. `gs-orchestrate` names Amp orbs, T3 Code threads, and cloud agents as places its jobs can run.
 
 Every skill name starts with `gs-`, so a skill from this repo never overwrites a same-named skill from another source.
 
@@ -19,14 +19,6 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 - [`gs-pr-comment`](skills/gs-pr-comment/README.md) writes and posts a GitHub comment for you. Each comment opens with a note naming the model and the user it speaks for.
 - [`gs-pr-show-me`](skills/gs-pr-show-me/README.md) explains what an existing pull request changes, in plain language with small pictures. It reads the pull request and posts nothing.
 - [`gs-qa-scenarios`](skills/gs-qa-scenarios/README.md) writes manual QA scenarios for a branch or pull request. Each scenario tells a QA engineer what to test, why, the exact steps, and the result to expect. It can also run the scenarios through the project's `verify-*` skill and report a result with evidence for each one.
-
-### OpenSpec
-
-- [`gs-openspec-implement`](skills/gs-openspec-implement/README.md) takes each named OpenSpec change through apply, verify, review, archive, and commit. It rebases onto the remote's default branch first, and it stops after the commits without pushing or opening a pull request.
-- [`gs-openspec-review-change`](skills/gs-openspec-review-change/README.md) quick-reviews an OpenSpec change before you build it. It patches the findings with one obvious fix and answers design questions with a recorded recommendation, or asks you each one when you request it.
-- [`gs-openspec-qa-scenarios`](skills/gs-openspec-qa-scenarios/README.md) writes QA scenarios from an OpenSpec change's specs, before or after anyone builds it. Each Must scenario names the requirement it covers, and the output has the same shape as `gs-qa-scenarios`, so its run mode can run either set.
-- [`gs-openspec-to-tickets`](skills/gs-openspec-to-tickets/README.md) publishes one ticket per OpenSpec change to GitHub, Linear, Jira, or local markdown. A ticket is blocked only by a change it builds on, so the rest can run in parallel.
-- [`gs-openspec-implement-tickets`](skills/gs-openspec-implement-tickets/README.md) implements those tickets in blocking order, one pipeline per ticket. It archives each finished change and stops after the commits without opening a pull request.
 
 ### Understand code
 
@@ -72,7 +64,7 @@ Every skill name starts with `gs-`, so a skill from this repo never overwrites a
 
 ### Who starts a skill
 
-Thirty-five skills run only when you type the command: `gs-arena`, `gs-swarm`, `gs-orchestrate`, `gs-council`, `gs-triage-prs`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-status-report`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-openspec-implement`, `gs-openspec-to-tickets`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty-five say in their descriptions to run only when you ask for them.
+Thirty skills run only when you type the command: `gs-arena`, `gs-swarm`, `gs-orchestrate`, `gs-council`, `gs-triage-prs`, `gs-review`, `gs-git-commit`, `gs-pull-request`, `gs-find-bad-tests`, `gs-find-bad-comments`, `gs-show-me`, `gs-status-report`, `gs-blast-radius`, `gs-how`, `gs-why`, `gs-sharpen`, `gs-deslop`, `gs-prototype`, `gs-pr-show-me`, `gs-review-pr-reply`, `gs-improve-codebase-architecture`, `gs-no-comments`, `gs-reflect`, `gs-create-verification-skill`, `gs-maintain-verification-skill`, `gs-create-formal-verification-skill`, `gs-maintain-formal-verification-skill`, `gs-statechart`, `gs-qa-scenarios`, and `gs-update`. The agent can also start the other skills when a request matches their description. When one skill uses another that only you start, it reads that skill's installed `SKILL.md` instead of starting it. Amp has no slash commands and ignores the `disable-model-invocation` flag that sets this, so these thirty say in their descriptions to run only when you ask for them.
 
 ## Install
 
@@ -108,9 +100,9 @@ Add `-g` to install into your user skill directory.
 
 ## Sources
 
-Sixteen skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-status-report`, `gs-openspec-implement`, `gs-openspec-implement-tickets`, `gs-openspec-review-change`, `gs-openspec-qa-scenarios`, `gs-update`, `gs-swarm`, `gs-triage-prs`, and `gs-orchestrate`. The ideas for `gs-swarm`, `gs-triage-prs`, and `gs-orchestrate` come from a talk by Theo Browne, and each skill's `README.md` credits it.
+Twelve skills are original to this repo: `gs-review`, `gs-review-pr-reply`, `gs-git-commit`, `gs-pull-request`, `gs-pr-show-me`, `gs-qa-scenarios`, `gs-scratch`, `gs-status-report`, `gs-update`, `gs-swarm`, `gs-triage-prs`, and `gs-orchestrate`. The ideas for `gs-swarm`, `gs-triage-prs`, and `gs-orchestrate` come from a talk by Theo Browne, and each skill's `README.md` credits it.
 
-The other twenty-five come from skills that other people published. The originals have no `gs-` prefix. Each skill's own `README.md` gives the original's path and commit, and lists every change this repo made.
+The other twenty-four come from skills that other people published. The originals have no `gs-` prefix. Each skill's own `README.md` gives the original's path and commit, and lists every change this repo made.
 
 | Skill | Original | Author | What this repo changed |
 |---|---|---|---|
@@ -134,7 +126,6 @@ The other twenty-five come from skills that other people published. The original
 | `gs-prototype` | `prototype` in Matt Pocock's skills | Matt Pocock | The name, and a variant count from the project's settings |
 | `gs-codebase-design` | `codebase-design` in Matt Pocock's skills | Matt Pocock | One reference file runs without subagents |
 | `gs-improve-codebase-architecture` | `improve-codebase-architecture` in Matt Pocock's skills | Matt Pocock | The question loop and glossary handling are written into the skill instead of calling other skills, and it runs without subagents |
-| `gs-openspec-to-tickets` | `to-tickets` in Matt Pocock's skills | Matt Pocock | Rebuilt around OpenSpec changes |
 | `gs-wait-what` | `bro` in pstack, and `wait-what` in Matt Pocock's skills | Lauren Tan and Matt Pocock | New text that merges both |
 | `gs-reflect` | `reflect` in pstack, and `retro` in Matt Pocock's skills | Lauren Tan and Matt Pocock | `retro` becomes a fourth reviewer, and a lesson can become a check, a coding standard, or review guidance in `REVIEW.md` |
 | `gs-find-bad-tests` | `prune-tests` in Caldo's skills, and `tests.md` and `mocking.md` from `tdd` in Matt Pocock's skills | Maze and Matt Pocock | The finding half of `prune-tests`, as a report that changes no file. `tests.md` adds examples and the traits a rewrite should have, and `mocking.md` adds how to judge a mock |
@@ -150,4 +141,4 @@ The original repos are:
 
 ## License
 
-The license is MIT. See `LICENSE`. Each of the twenty-five skills above also keeps its original author's MIT notice in its own `LICENSE` file.
+The license is MIT. See `LICENSE`. Each of the twenty-four skills above also keeps its original author's MIT notice in its own `LICENSE` file.

@@ -28,9 +28,7 @@ is any of these:
 - Planning or design. A swarm needs a check that says yes or no, and a plan
   has none.
 - Tightly coupled work, where items share files, build on each other, or
-  only work together. Work through it in order, or use
-  `gs-openspec-implement-tickets` when it is installed and the items are
-  OpenSpec changes.
+  only work together. Work through it in order.
 - A repository where a worker cannot validate its own change, because the
   build, the tests, or the proof command does not run, or needs a person to
   judge.
