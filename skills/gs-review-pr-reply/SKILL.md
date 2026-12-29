@@ -88,7 +88,7 @@ Overview:
 
 ## Requested vs delivered
 
-Source: [ticket key, OpenSpec change, or PR body]
+Source: [ticket key or PR body]
 
 | Requested | Status | Where |
 |---|---|---|
