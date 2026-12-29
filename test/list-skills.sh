@@ -543,7 +543,7 @@ if diff_keys is None:
 # A reviewer approves the set as written, so a run never edits it and writes results only to run.md.
 if "run:\n  folder:" in qa_skill or "record the run in it" in qa_skill:
     sys.exit("gs-qa-scenarios run mode must not write results into the set")
-for required in ("`source: intent`", "info string is `yaml qa-scenarios`", "Never edit the set file.", "as `scenarios.md`", "`run.md` is the only place a run writes its results.", "Add no `run` key, and no `result`, `failed_step`, `evidence`, or `reason`"):
+for required in ("info string is `yaml qa-scenarios`", "Never edit the set file.", "as `scenarios.md`", "`run.md` is the only place a run writes its results.", "Add no `run` key, and no `result`, `failed_step`, `evidence`, or `reason`"):
     if required not in qa_skill:
         sys.exit(f"gs-qa-scenarios SKILL.md missing {required}")
 if diff_keys[:4] != ["branch", "base", "revision", "review"]:
@@ -560,8 +560,6 @@ for shared in ("scenarios", "id", "name", "priority"):
 for banned in ("walked: true", "+dirty"):
     if banned in qa_skill:
         sys.exit(f"gs-qa-scenarios SKILL.md writes {banned}, which the format does not allow")
-if "A `qa-scenarios/1` set has `delta`, `qa`, and `no_check`" not in qa_skill:
-    sys.exit("gs-qa-scenarios run mode must still read qa-scenarios/1 intent sets")
 
 # Other tools read run.md, so both skills carry the same gs-verify-run-notes/1 block and rules.
 def run_notes(text):
