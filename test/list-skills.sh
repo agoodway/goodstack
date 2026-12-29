@@ -409,19 +409,6 @@ for path in (architecture_dir / "SKILL.md", architecture_dir / "HTML-REPORT.md")
         if banned in text:
             sys.exit(f"gs-improve-codebase-architecture {path.name} contains {banned!r}")
 
-# gs-openspec-to-tickets is rebuilt from Matt Pocock's to-tickets, so it has no hash pin.
-tickets_dir = root / "skills" / "gs-openspec-to-tickets"
-tickets_license = (tickets_dir / "LICENSE").read_text()
-if "Copyright (c) 2026 Matt Pocock" not in tickets_license or "MIT License" not in tickets_license:
-    sys.exit("gs-openspec-to-tickets LICENSE missing Matt Pocock's MIT notice")
-tickets_readme = (tickets_dir / "README.md").read_text()
-for snippet in ("Matt Pocock", "https://github.com/mattpocock/skills", "skills/engineering/to-tickets", "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"):
-    if snippet not in tickets_readme:
-        sys.exit(f"gs-openspec-to-tickets README missing {snippet}")
-for rel in ("tracker-github.md", "tracker-linear.md", "tracker-jira.md", "tracker-local.md"):
-    if not (tickets_dir / rel).is_file():
-        sys.exit(f"gs-openspec-to-tickets missing {rel}")
-
 # gs-prune-tests is adapted from the caldoai original, so it has no hash pin.
 prune_dir = root / "skills" / "gs-prune-tests"
 prune_license = (prune_dir / "LICENSE").read_text()
@@ -544,8 +531,7 @@ for phrase in ("run the QA scenarios", "automate the QA steps", "verify-*"):
 if "skills/gs-create-verification-skill" in qa_skill or "skills/gs-maintain-verification-skill" in qa_skill:
     sys.exit("gs-qa-scenarios SKILL.md references a verification skill by path")
 
-# gs-openspec-qa-scenarios writes the gs-qa-scenarios shape from specs. Other tools parse both, so the markers stay fixed.
-# Both skills write the gs-qa-scenarios/1 front matter, and other tools read it, so its fields stay fixed.
+# gs-qa-scenarios writes the gs-qa-scenarios/1 front matter, and other tools read it, so its fields stay fixed.
 def front_matter_keys(text, source):
     block = re.search(rf"(?ms)^```markdown\n---\nformat: gs-qa-scenarios/1\nsource: {source}\n(.*?)^---\n\n# QA: ", text)
     if block is None:
@@ -560,66 +546,22 @@ if "run:\n  folder:" in qa_skill or "record the run in it" in qa_skill:
 for required in ("`source: intent`", "info string is `yaml qa-scenarios`", "Never edit the set file.", "as `scenarios.md`", "`run.md` is the only place a run writes its results.", "Add no `run` key, and no `result`, `failed_step`, `evidence`, or `reason`"):
     if required not in qa_skill:
         sys.exit(f"gs-qa-scenarios SKILL.md missing {required}")
-intent_skill = (root / "skills" / "gs-openspec-qa-scenarios" / "SKILL.md").read_text()
-for required in (
-    "info string is `yaml qa-scenarios`",
-    "## Setup",
-    "## Checklist",
-    "## Scenarios",
-    "## Regression checks",
-    "## Coverage",
-    "## Not covered by these scenarios",
-    "## Questions for the developer",
-    "Covers: [capability] \u00b7 [Requirement]: [Scenario]",
-    "- Expect:",
-    "(Must)",
-    "No observable check: ",
-    "npx skills add agoodway/goodstack --skill gs-qa-scenarios",
-    "find its installed `SKILL.md`",
-):
-    if required not in intent_skill:
-        sys.exit(f"gs-openspec-qa-scenarios SKILL.md missing {required}")
-intent_keys = front_matter_keys(intent_skill, "intent")
-if intent_keys is None:
-    sys.exit("gs-openspec-qa-scenarios SKILL.md has no gs-qa-scenarios/1 front matter with source: intent before its # QA: heading")
-if diff_keys[:4] != ["branch", "base", "revision", "review"] or intent_keys[:3] != ["change", "specs", "review"]:
-    sys.exit(f"front matter identity keys changed: diff {diff_keys[:4]}, intent {intent_keys[:3]}")
+if diff_keys[:4] != ["branch", "base", "revision", "review"]:
+    sys.exit(f"front matter identity keys changed: diff {diff_keys[:4]}")
 # review names the change under review on any Git host. Sets written before it carry pr, which run mode still reads.
-if "pr" in diff_keys or "pr" in intent_keys:
+if "pr" in diff_keys:
     sys.exit("qa scenario front matter must use the host-neutral review key, not pr")
 if "has a `pr` key" not in qa_skill:
     sys.exit("gs-qa-scenarios run mode must still read sets that carry pr")
 for shared in ("scenarios", "id", "name", "priority"):
-    if shared not in diff_keys or shared not in intent_keys:
-        sys.exit(f"front matter key {shared} missing from one of the qa scenario skills")
-for intent_only in ("covers", "capability", "requirement", "scenario", "implied", "coverage", "status"):
-    if intent_only not in intent_keys:
-        sys.exit(f"gs-openspec-qa-scenarios front matter missing {intent_only}")
-# A tool matches a coverage row to a covers entry by its capability, requirement, and scenario.
-coverage_block = re.search(r"(?ms)^coverage:\n(.*?)^---\n", intent_skill)
-coverage_rows = [re.findall(r"(?m)^ *([a-z_]+):", row) for row in re.split(r"(?m)^  - ", coverage_block.group(1))[1:]] if coverage_block else []
-if not coverage_rows:
-    sys.exit("gs-openspec-qa-scenarios front matter has no coverage rows")
-for row in coverage_rows:
-    if row[:5] != ["capability", "requirement", "scenario", "status", "scenarios"] or not set(row) <= {"capability", "requirement", "scenario", "status", "scenarios", "reason"}:
-        sys.exit(f"gs-openspec-qa-scenarios coverage row keys changed: {row}")
-# A covers entry is {capability, requirement, scenario} or {capability, requirement, implied: true}, 1 to 100 of them.
+    if shared not in diff_keys:
+        sys.exit(f"front matter key {shared} missing from gs-qa-scenarios")
 # A scenario entry has no other keys, and a revision is only lowercase hex.
-for banned in ("proposal: true", "covers: []"):
-    if banned in intent_skill:
-        sys.exit(f"gs-openspec-qa-scenarios SKILL.md writes {banned}, which the format does not allow")
 for banned in ("walked: true", "+dirty"):
     if banned in qa_skill:
         sys.exit(f"gs-qa-scenarios SKILL.md writes {banned}, which the format does not allow")
-if "has no `covers` key, never an empty list" not in intent_skill:
-    sys.exit("gs-openspec-qa-scenarios SKILL.md must say a proposal-only scenario has no covers key")
-for required in ("`covered` or `no_check`", "Each of the three is 1 to 200 characters"):
-    if required not in intent_skill:
-        sys.exit(f"gs-openspec-qa-scenarios SKILL.md missing {required}")
 if "A `qa-scenarios/1` set has `delta`, `qa`, and `no_check`" not in qa_skill:
     sys.exit("gs-qa-scenarios run mode must still read qa-scenarios/1 intent sets")
-if "$ARGUMENTS" in intent_skill or "\u2014" in intent_skill:
-    sys.exit("gs-openspec-qa-scenarios SKILL.md takes arguments in prose and has no em dashes")
 
 # Other tools read run.md, so both skills carry the same gs-verify-run-notes/1 block and rules.
 def run_notes(text):
@@ -639,7 +581,7 @@ for key in ("path", "sha256", "id", "result", "failed_step", "reason", "evidence
         sys.exit(f"gs-verify-run-notes/1 missing {key}")
 
 # Goodstack never depends on a tool that reads its files. A project names its own format, and the skills follow it.
-for name in ("gs-qa-scenarios", "gs-openspec-qa-scenarios", "gs-create-verification-skill"):
+for name in ("gs-qa-scenarios", "gs-create-verification-skill"):
     if "When the project's guidance names a format or a validator for" not in (root / "skills" / name / "SKILL.md").read_text():
         sys.exit(f"{name} SKILL.md must follow a format the project's guidance names")
 for path in sorted((root / "skills").rglob("*")):

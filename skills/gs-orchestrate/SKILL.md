@@ -246,7 +246,6 @@ own rules say to push.
 - A batch of open pull requests to sort for merging: `gs-triage-prs`.
 - A production review of one change: `gs-review`.
 - A cross-model review or a second opinion: `gs-council`.
-- OpenSpec tickets: `gs-openspec-implement-tickets`.
 - A status summary for the user: `gs-status-report`.
 
 These skills start only when the user asks for them, so do not start them

@@ -35,12 +35,10 @@ Amp shows the model only each skill's `name` and `description`, has no slash com
 - Reference a skill by name with a fallback: "use `gs-unslop` when it is installed; without it, <the short rule>".
 - A skill may require another skill only when the fallback would be a full copy of that skill's rules. Then it stops before it changes any file, and gives the user the command that installs the other skill. Its `README.md` says which skill it needs. `gs-no-comments` requires `gs-find-bad-comments` this way.
 - Reference skills, never another skill's files. Each skill installs into its own directory.
-- A skill whose description ties it to a user request sets `disable-model-invocation: true`, even when other skills call it. A caller never starts such a skill. It finds the installed `SKILL.md` in the harness's installed skills, then the project and user skill directories, and reads it, as `gs-openspec-qa-scenarios` does with `gs-qa-scenarios`.
-- The recovery contract and the "Fix every verify issue" step are byte-identical in `gs-openspec-implement` and `gs-openspec-implement-tickets`. Edit both together.
-- `gs-qa-scenarios` and `gs-openspec-qa-scenarios` write the same `gs-qa-scenarios/1` front matter. Edit its shared fields in both together, and give a breaking change a new format number.
+- A skill whose description ties it to a user request sets `disable-model-invocation: true`, even when other skills call it. A caller never starts such a skill. It finds the installed `SKILL.md` in the harness's installed skills, then the project and user skill directories, and reads it, as `gs-qa-scenarios` does with `gs-blast-radius`.
 - The "Who drives the app" section and the body of "Choose the driver models" are byte-identical in `gs-create-verification-skill` and `gs-maintain-verification-skill`. Edit both together.
 - `gs-qa-scenarios` and `gs-create-verification-skill` give `run.md` the same `gs-verify-run-notes/1` front matter block and rules, byte for byte. Edit both together.
-- No skill names goodflows or another tool that reads these files. A project that needs a different format names it, with its validator, in its own guidance, and `gs-qa-scenarios`, `gs-openspec-qa-scenarios`, and `gs-create-verification-skill` follow it through their project format rule.
+- No skill names goodflows or another tool that reads these files. A project that needs a different format names it, with its validator, in its own guidance, and `gs-qa-scenarios` and `gs-create-verification-skill` follow it through their project format rule.
 
 ## Skills derived from another repo
 
